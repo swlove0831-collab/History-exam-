@@ -99,12 +99,57 @@
           <button id="btn-toggle-visitors" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold text-xs sm:text-sm hover:bg-slate-800 transition">
             👥 접속자 (<span id="visitor-count">0</span>)
           </button>
-          <div id="visitor-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-xl border border-slate-200 shadow-xl p-3 z-50 text-left">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
-              <span class="text-xs font-extrabold text-slate-900">👥 접속자 기록</span>
-              <button id="btn-clear-visitors" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline">비우기</button>
+          <div id="visitor-dropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-xl border border-slate-200 shadow-xl p-3 z-50 text-left space-y-3">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                <span class="text-xs font-extrabold text-slate-900">👥 접속자 기록</span>
+                <button id="btn-clear-visitors" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline">비우기</button>
+              </div>
+              <ul id="visitor-list" class="max-h-44 overflow-y-auto space-y-1 text-xs text-slate-700"></ul>
             </div>
-            <ul id="visitor-list" class="max-h-52 overflow-y-auto space-y-1 text-xs text-slate-700"></ul>
+
+            <div class="border-t border-slate-200 pt-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-900">🔒 몇 분 잠금 설정</span>
+                <span id="admin-lock-status" class="text-[11px] font-bold text-slate-500">해제됨</span>
+              </div>
+              <div class="space-y-1">
+                <span class="block text-[11px] font-bold text-slate-600">잠금 대상 (접속자 선택 또는 직접 입력):</span>
+                <div class="flex gap-1.5">
+                  <select id="lock-target-select" class="flex-1 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="__ALL__">전체 (모두 잠금)</option>
+                  </select>
+                  <input id="lock-target-input" type="text" placeholder="이름 직접 입력" maxlength="20"
+                    class="w-28 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="lock-minutes-input" type="number" min="1" max="180" value="5"
+                  class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span class="text-xs font-semibold text-slate-600">분</span>
+                <button type="button" data-mins="1" class="lock-preset-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">1분</button>
+                <button type="button" data-mins="3" class="lock-preset-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">3분</button>
+                <button type="button" data-mins="5" class="lock-preset-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">5분</button>
+                <button type="button" data-mins="10" class="lock-preset-btn px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">10분</button>
+              </div>
+              <div class="space-y-1">
+                <span class="block text-[11px] font-bold text-slate-600">잠금 시 표시 문구:</span>
+                <div class="flex gap-1.5">
+                  <label class="flex-1 flex items-center gap-1.5 px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer text-[11px] font-bold text-slate-800">
+                    <input type="radio" name="lock-msg-mode" value="이름 제대로 설정하시오" checked class="accent-indigo-600" />
+                    <span>이름 제대로 설정하시오</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer text-[11px] font-bold text-slate-800">
+                    <input type="radio" name="lock-msg-mode" value="" class="accent-indigo-600" />
+                    <span>문구 없음</span>
+                  </label>
+                </div>
+              </div>
+              <div class="flex gap-1.5 pt-0.5">
+                <button id="btn-start-lock" type="button" class="flex-1 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700 transition">🔒 잠금 시작</button>
+                <button id="btn-clear-lock" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 transition">해제</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -114,6 +159,9 @@
     <nav class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-100">
       <button id="tab-btn-summary" class="tab-btn px-3.5 py-2.5 text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap">
         📖 총정리 &amp; 빈칸암기
+      </button>
+      <button id="tab-btn-chrono" class="tab-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        ⏳ 시간순 연표
       </button>
       <button id="tab-btn-quiz" class="tab-btn px-3.5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
         📝 난이도·유형별 문제 (<span id="quiz-total-badge">0</span>)
@@ -134,7 +182,7 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
     <!-- 히어로 배너 -->
     <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 mb-6 bg-slate-900 no-print">
-      <img src="./history-banner.png" alt="한국 현대사와 독도 일러스트" class="w-full h-36 sm:h-48 object-cover opacity-80" />
+      <img src="history-banner.png" alt="한국 현대사와 독도 일러스트" class="w-full h-36 sm:h-48 object-cover opacity-80" />
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent flex flex-col justify-end p-4 sm:p-6">
         <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-amber-400/90 text-slate-950 text-[11px] font-extrabold mb-1.5">2026-2 1학년 한국사 2차 정기시험 대비</span>
         <h2 class="text-white text-lg sm:text-2xl font-extrabold tracking-tight">광복에서 오늘날까지 · 대한민국 현대사 &amp; 독도 마스터</h2>
@@ -171,6 +219,28 @@
     </section>
 
     <!-- ==================== TAB 2: 난이도·유형별 문제 풀이 ==================== -->
+    <!-- ==================== TAB 1-2: 시간순 연표 총정리 ==================== -->
+    <section id="view-chrono" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">⏳ 광복 ~ 오늘날 · 시간순 연표 총정리</h2>
+            <p class="text-xs text-slate-500">시험 범위(1~10단원 · 독도)의 모든 핵심 사건을 시간 흐름대로 한눈에 정리했습니다.</p>
+          </div>
+          <span id="chrono-count-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold"></span>
+        </div>
+        <div id="chrono-filter-bar" class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" data-era="all" class="chrono-era-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">전체 (시간순)</button>
+          <button type="button" data-era="e1" class="chrono-era-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1945~1953 해방·정부수립·6·25</button>
+          <button type="button" data-era="e2" class="chrono-era-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1954~1979 이승만~박정희</button>
+          <button type="button" data-era="e3" class="chrono-era-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1979~현재 민주화·외환위기·통일</button>
+          <button type="button" data-era="dokdo" class="chrono-era-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🏝️ 독도 연표</button>
+        </div>
+      </div>
+
+      <div id="chrono-timeline-container" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm"></div>
+    </section>
+
     <section id="view-quiz" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -378,7 +448,8 @@
           '<strong>정부 수립(1948.8.15) &amp; 북한(1948.9.9)</strong>: 북한은 김일성 중심 북조선 임시인민위원회 조직(1946.2) 후 {{토지개혁}}(5정보 초과 무상몰수·무상분배) 실시 → 1948.9.9 조선민주주의인민공화국 수립.',
           '<strong>반공 체제 강화</strong>: 제주 4·3 사건 진압 출동을 거부한 {{여수·순천 10·19 사건}}("통일 정부 수립" 주장). 사상 전향자 통제 목적의 {{국민보도연맹}} 조직.',
           '<strong>반민특위 좌절(1948.10~)</strong>: 반민족행위 처벌법 제정 후 활동했으나, 이승만 정부는 친일파 청산보다 {{반공}}을 강조. 주도 의원들을 간첩 혐의로 체포한 {{국회 프락치 사건}}과 반민법 공소시효 단축으로 조기 해체.',
-          '<strong>농지개혁법(1949.6)</strong>: {{유상 매입, 유상 분배}} 원칙, 한 가구당 {{3정보}} 소유 상한, {{경자유전}} 실현. (한계: 지주의 사전 현금 처분, 임야 등 농지 외 토지 제외)'
+          '<strong>농지개혁법(1949.6)</strong>: {{유상 매입, 유상 분배}} 원칙, 한 가구당 {{3정보}} 소유 상한, {{경자유전}} 실현. (한계: 지주의 사전 현금 처분, 임야 등 농지 외 토지 제외)',
+          '<strong>[프린트 2p] 제헌헌법 20일의 논쟁</strong>: ① 국호 "대한민국"(대한제국 유래·{{대한민국 임시정부}} 계승), ② 내각제 vs 대통령제(이승만 국회의장직 사퇴 발언으로 의원내각제 폐지, {{단원제}} 바탕 대통령제 채택), ③ 경제 민주화(초안의 {{노동자 경영 참여}} 조항은 공산당 세력 우려로 삭제, 이익균점권 유지), ④ 제20조 {{남녀동권}}("혼인은 남녀동권을 기본으로..."), ⑤ 친일파 청산({{한국 민주당}} 등 보수세력 반대 속 특별법 근거 마련), ⑥ 제86조 농지는 {{농민}}에게 분배(이후 농지개혁법으로 구체화).'
         ]
       },
       {
@@ -516,6 +587,85 @@
       { round: '7차 (1972.10)', name: '유신 헌법 (4공화국)', detail: '<strong>통일주체국민회의 간선제</strong>, 임기 <strong>6년·중임 제한 없음</strong>, 긴급조치권, 국회 해산권, 의원 1/3 임명' },
       { round: '8차 (1980.10)', name: '5공화국 (전두환)', detail: '<strong>대통령 선거인단 간선제</strong>, 임기 <strong>7년·단임제</strong>' },
       { round: '9차 (1987.10)', name: '현행 헌법 (6공화국)', detail: '6월 민주항쟁 결과 여야 합의로 대통령 <strong>직선제</strong> 부활, 임기 <strong>5년·단임제</strong>' }
+    ];
+
+    const CHRONO_TIMELINE_DATA = [
+      // e1: 1945~1953
+      { era: 'e1', date: '1945.08', unit: '1단원', title: '광복 & 조선 건국 준비 위원회(건준)', desc: '여운형·안재홍 중심으로 건준 조직, 치안 유지와 건국 준비.' },
+      { era: 'e1', date: '1945.12', unit: '1단원', title: '모스크바 3국 외상 회의', desc: '한반도 임시 민주 정부 수립·최고 5년 신탁통치 결정 → 좌·우익 신탁통치 찬반 대립.' },
+      { era: 'e1', date: '1946.02', unit: '1단원', title: '북조선 임시 인민 위원회 & 북한 토지개혁', desc: '김일성 중심 임시 인민 위원회 조직 후 5정보 초과 무상 몰수·무상 분배 실시.' },
+      { era: 'e1', date: '1946.03', unit: '1단원', title: '제1차 미·소 공동 위원회', desc: '임시 정부 참여 정당·단체 기준 대립으로 결렬.' },
+      { era: 'e1', date: '1946.06', unit: '1단원', title: '이승만 정읍 발언', desc: '남한만의 단독 정부 수립 가능성을 시사.' },
+      { era: 'e1', date: '1946.07', unit: '1단원', title: '좌우 합작 운동', desc: '여운형·김규식 등이 좌우합작 7원칙 발표하며 통일 정부 수립 노력.' },
+      { era: 'e1', date: '1948.04.03', unit: '1단원', title: '제주 4·3 사건', desc: '남한 단독 선거 반대 무장 봉기 및 군경의 대규모 진압·민간인 희생.' },
+      { era: 'e1', date: '1948.04', unit: '1단원', title: '남북 협상', desc: '김구·김규식 등이 평양을 방문하여 단독 선거 반대 및 통일 정부 논의.' },
+      { era: 'e1', date: '1948.05.10', unit: '1단원', title: '5·10 총선거', desc: '유엔 감시 아래 실시된 최초의 보통·평등·직접·비밀 선거. 제주 2석 공석으로 198석 선출(무소속 85석 다수).' },
+      { era: 'e1', date: '1948.07.17', unit: '1단원', title: '제헌 헌법 제정·공포', desc: '임시정부 법통 계승, 단원제 대통령 중심제(간선제), 남녀동권(20조), 농지분배(86조), 친일파 처벌(101조).' },
+      { era: 'e1', date: '1948.08.15', unit: '1단원', title: '대한민국 정부 수립 선포', desc: '이승만 초대 대통령, 이시영 부통령 취임.' },
+      { era: 'e1', date: '1948.09.09', unit: '1단원', title: '북한(조선민주주의인민공화국) 수립', desc: '김일성을 수상으로 하는 북한 정권 수립 → 분단 고착화.' },
+      { era: 'e1', date: '1948.09~10', unit: '1단원', title: '반민족 행위 처벌법 & 반민특위 출범', desc: '친일파 청산을 위해 반민특위 설치, 활동 시작.' },
+      { era: 'e1', date: '1948.10.19', unit: '1단원', title: '여수·순천 10·19 사건', desc: '제주 4·3 사건 진압 출동을 거부한 국군 일부의 봉기("통일 정부 수립" 주장).' },
+      { era: 'e1', date: '1949.06', unit: '1단원', title: '농지개혁법 제정 & 국회 프락치 사건', desc: '유상매입·유상분배, 3정보 소유 상한, 경자유전 실현. 같은 달 국회 프락치 사건으로 반민특위 좌절.' },
+      { era: 'e1', date: '1950.01', unit: '2단원', title: '애치슨 선언', desc: '미국의 극동 방위선에서 한국과 타이완을 배제.' },
+      { era: 'e1', date: '1950.06.25', unit: '2단원', title: '6·25 전쟁 발발', desc: '북한군 남침 → 국군 낙동강 방어선 형성.' },
+      { era: 'e1', date: '1950.09', unit: '2단원', title: '인천 상륙 작전 & 서울 수복', desc: '유엔군 참전 후 인천 상륙 성공, 서울 수복 및 압록강 진출.' },
+      { era: 'e1', date: '1950.10~1951.01', unit: '2단원', title: '중국군 개입 & 1·4 후퇴', desc: '중공군 참전으로 후퇴 후 서울 재수복, 38도선 부근 공방전 지속.' },
+      { era: 'e1', date: '1951.09', unit: '2단원·독도', title: '샌프란시스코 강화 조약', desc: '미국의 일본 반공 기지화 정책 속 졸속 처리, 독도 명시 누락.' },
+      { era: 'e1', date: '1952.07', unit: '3단원', title: '발췌 개헌 (1차 개헌)', desc: '부산 계엄령과 국회 포위 속 기립 표결로 대통령 직선제 통과.' },
+      { era: 'e1', date: '1953.07.27', unit: '2단원', title: '정전 협정 체결', desc: '군사분계선·비무장지대(DMZ) 설정, 자유의사 원칙 포로 송환.' },
+      { era: 'e1', date: '1953.10', unit: '2단원', title: '한미 상호 방위 조약 체결', desc: '정전 협정 반대하던 이승만 정부가 경제 원조와 함께 확보한 안보 조약.' },
+
+      // e2: 1954~1979
+      { era: 'e2', date: '1954.11', unit: '3단원', title: '사사오입 개헌 (2차 개헌)', desc: '초대 대통령에 한해 중임 제한 철폐(135표를 반올림 논리로 통과 번복).' },
+      { era: 'e2', date: '1958', unit: '3단원', title: '진보당 사건 & 국가보안법 개정', desc: '평화 통일론을 주장한 조봉암을 간첩 혐의로 처형(사법 살인), 경향신문 폐간.' },
+      { era: 'e2', date: '1960.03.15', unit: '4단원', title: '3·15 부정선거', desc: '자유당 이기붕을 부통령으로 당선시키기 위한 대규모 부정선거.' },
+      { era: 'e2', date: '1960.04.19', unit: '4단원', title: '4·19 혁명 (→ 4·26 이승만 하야)', desc: '마산 김주열 시신 발견으로 전국 확산 → 대학교수 시국 선언(4.25) → 이승만 하야(4.26).' },
+      { era: 'e2', date: '1960.06', unit: '4단원', title: '3차 개헌 & 장면 내각 출범', desc: '내각 책임제와 양원제(민의원·참의원) 채택. 윤보선 대통령, 장면 국무총리.' },
+      { era: 'e2', date: '1960.11', unit: '4단원', title: '4차 개헌 (부칙 개헌)', desc: '3·15 부정선거 관련자 처벌을 위한 소급 입법 근거 마련.' },
+      { era: 'e2', date: '1961.05.16', unit: '5단원', title: '5·16 군사 정변', desc: '박정희 등 군부가 정권 장악, 국가재건최고회의 및 중앙정보부 설치.' },
+      { era: 'e2', date: '1962~1966', unit: '6단원', title: '제1차 경제 개발 5개년 계획', desc: '노동 집약적 경공업 육성(서독 광부·간호사 파견 등으로 외화 조달).' },
+      { era: 'e2', date: '1962.12', unit: '5단원', title: '5차 개헌 (3공화국 헌법)', desc: '대통령 중심제, 직선제, 4년 1차 중임제, 단원제 국회 부활.' },
+      { era: 'e2', date: '1964.06.03', unit: '5단원', title: '6·3 시위', desc: '굴욕적인 한일 회담에 반대하며 학생·시민이 대규모 시위 전개.' },
+      { era: 'e2', date: '1964~1973', unit: '5단원', title: '베트남 전쟁 파병 & 브라운 각서(1966)', desc: '국군 현대화 및 경제 차관 약속. 이면에는 고엽제·라이따이한 문제 존재.' },
+      { era: 'e2', date: '1965.06', unit: '5단원', title: '한일 협정 체결', desc: '3억 달러 무상·2억 달러 차관 수령(식민 지배 사죄 및 배상 조항 배제).' },
+      { era: 'e2', date: '1967~1971', unit: '6단원', title: '제2차 경제 개발 5개년 계획', desc: '경부 고속 도로, 포항 제철 공장 건설 등 인프라 확충 및 수출 급증.' },
+      { era: 'e2', date: '1969.10', unit: '5단원', title: '3선 개헌 (6차 개헌)', desc: '대통령의 3기 연임(3선)을 허용.' },
+      { era: 'e2', date: '1970.11', unit: '6단원', title: '전태일 분신 사건', desc: '저임금과 열악한 노동 환경 속에서 "근로기준법을 준수하라!"며 분신.' },
+      { era: 'e2', date: '1971.08', unit: '6단원', title: '광주 대단지 사건', desc: '서울 판자촌 주민들의 성남 강제 이주 및 열악한 생계 대책에 반발한 사건.' },
+      { era: 'e2', date: '1972.07.04', unit: '5단원', title: '7·4 남북 공동 선언', desc: '자주·평화·민족 대단결의 통일 3대 원칙 합의(박정희 정권이 유신 선포 명분으로 악용).' },
+      { era: 'e2', date: '1972.08.03', unit: '6단원', title: '8·3 조치', desc: '기업 사채 동결 및 상환 유예 단행(경제의 안정과 성장에 관한 긴급 명령).' },
+      { era: 'e2', date: '1972.10', unit: '5단원', title: '유신 헌법 (7차 개헌)', desc: '통일주체국민회의 간선제, 임기 6년·중임 제한 없음, 긴급조치권·국회해산권·의원 1/3 임명.' },
+      { era: 'e2', date: '1972~1981', unit: '6단원', title: '제3·4차 경제 개발 5개년 계획', desc: '중화학 공업 육성. 1차 석유 파동은 중동 건설 붐으로 극복, 2차 석유 파동은 큰 타격.' },
+      { era: 'e2', date: '1976.03.01', unit: '5단원', title: '3·1 민주 구국 선언', desc: '명동 성당에서 유신 철폐와 민주 회복을 요구하는 선언 발표.' },
+      { era: 'e2', date: '1979.08~10', unit: '5단원', title: 'YH 무역 사건 → 부마 항쟁 → 10·26 사태', desc: '김영삼 제명, 부산·마산 부마 민주 항쟁 격화 속 10·26 사태로 박정희 피살.' },
+
+      // e3: 1979~현재
+      { era: 'e3', date: '1979.12.12', unit: '7단원', title: '12·12 군사 반란(쿠데타)', desc: '전두환·노태우 등 신군부 사조직 하나회가 군권을 장악.' },
+      { era: 'e3', date: '1980.05.18~27', unit: '7단원', title: '서울의 봄 → 5·17 비상계엄 → 5·18 민주화 운동', desc: '전남대 시위 → 21일 도청 집단 발포·시민군 → 22일 시민수습위 → 27일 상무충정작전 진압.' },
+      { era: 'e3', date: '1980.10', unit: '8단원', title: '8차 개헌 (5공화국 헌법)', desc: '국보위 설치 후 대통령 선거인단 간선제, 7년 단임제 채택. 삼청교육대·보도지침·3S 정책.' },
+      { era: 'e3', date: '1982', unit: '8단원', title: '부산 미국 문화원 방화 사건', desc: '전두환 정권과 미국의 5·18 책임을 묻는 반미·민주화 투쟁.' },
+      { era: 'e3', date: '1985.02', unit: '8단원', title: '신한민주당 약진 (12대 총선)', desc: '대통령 직선제 개헌을 내걸고 제1야당으로 부상.' },
+      { era: 'e3', date: '1986~1988', unit: '9단원', title: '3저 호황', desc: '저달러·저유가·저금리 바탕으로 자동차·반도체 등 기술 집약 산업 고도성장.' },
+      { era: 'e3', date: '1987.01~06', unit: '8단원', title: '6월 민주 항쟁', desc: '박종철 고문치사 → 4·13 호헌 조치 → 천주교 정의구현사제단 조작 폭로 → 이한열 피격 → 6·29 선언.' },
+      { era: 'e3', date: '1987.07~09', unit: '9단원', title: '노동자 대투쟁', desc: '6월 항쟁 직후 전국적으로 임금 인상 및 노동조합 결성 요구 확산.' },
+      { era: 'e3', date: '1987.10', unit: '8단원', title: '9차 개헌 (현행 헌법)', desc: '여야 합의로 5년 단임 대통령 직선제 확립.' },
+      { era: 'e3', date: '1988~1993', unit: '10단원', title: '노태우 정부 (북방 외교·남북 기본 합의서)', desc: '88 서울 올림픽, 소련·중국 수교, 1991 남북 UN 동시 가입 & 남북 기본 합의서, 1992 비핵화 공동 선언.' },
+      { era: 'e3', date: '1993~1998', unit: '9·10단원', title: '김영삼 정부 (금융실명제·역사바로세우기)', desc: '우루과이 라운드(1993), 지방자치제 전면 실시, 하나회 해체·5·18 특별법·민주노총(1995), OECD 가입(1996).' },
+      { era: 'e3', date: '1997.11', unit: '9단원', title: 'IMF 외환 위기 & 금 모으기 운동', desc: '외채 증가로 IMF 구제 금융 협약 체결 → 구조조정·금 모으기 운동으로 2001년 조기 상환(비정규직·양극화 심화).' },
+      { era: 'e3', date: '1998~2003', unit: '10단원', title: '김대중 정부 (최초 평화적 정권 교체·6·15 선언)', desc: '햇볕 정책, 2000년 제1차 남북 정상 회담 및 6·15 남북 공동 선언, 국민기초생활보장법·제주 4·3 특별법.' },
+      { era: 'e3', date: '2003~2008', unit: '10단원', title: '노무현 정부 (개성공단 가동·10·4 선언)', desc: '2004년 개성공단 가동(남북 교역 급증), 2007년 10·4 남북 정상 선언, 제주 4·3 국가 원수 최초 사과.' },
+      { era: 'e3', date: '2008~2017', unit: '10단원', title: '이명박·박근혜 정부', desc: '천안함·연평도 사건, 2016년 개성공단 폐쇄(남북 교역 급락), 국정농단 촛불집회 및 대통령 탄핵.' },
+      { era: 'e3', date: '2017~2022', unit: '10단원', title: '문재인 정부 (4·27 판문점 선언)', desc: '2018 평창 동계 올림픽 계기 남북 정상 회담 및 판문점 선언 채택.' },
+
+      // dokdo: 독도 연표
+      { era: 'dokdo', date: '512년', unit: '독도', title: '신라 이사부 우산국 복속', desc: '지증왕 때 이사부가 울릉도와 독도를 포함한 우산국을 신라에 복속.' },
+      { era: 'dokdo', date: '1454년', unit: '독도', title: '『세종실록』 「지리지」 편찬', desc: '울릉도(무릉)와 독도(우산)가 서로 멀지 않아 날씨가 맑으면 바라볼 수 있다고 기록.' },
+      { era: 'dokdo', date: '1693~1696년', unit: '독도', title: '안용복의 활약', desc: '1695년 일본 돗토리번 답변서(울릉도·독도는 일본령 아님) → 1696년 막부의 도해 금지령 이끌어냄.' },
+      { era: 'dokdo', date: '1877년', unit: '독도', title: '일본 태정관 지령', desc: '일본 최고 행정기구인 태정관이 독도는 일본 영토가 아님을 공식 인정.' },
+      { era: 'dokdo', date: '1900년', unit: '독도', title: '대한제국 칙령 제41호', desc: '고종 황제가 울릉도를 울도군으로 승격하고 관할 구역에 석도(독도)를 명시.' },
+      { era: 'dokdo', date: '1905년', unit: '독도', title: '시마네현 고시 제40호', desc: '러·일 전쟁 중 군사적 필요로 무주지라 주장하며 불법 편입 시도(지방 관청 고시라 국제법상 효력 없음).' },
+      { era: 'dokdo', date: '1946년', unit: '독도', title: '연합국 최고사령관 각서 (SCAPIN 제677호)', desc: '카이로·포츠담 선언 집행을 위해 일본의 통치 범위에서 독도를 제외.' },
+      { era: 'dokdo', date: '1951년', unit: '독도', title: '샌프란시스코 강화 조약', desc: '미국의 일본 반공 기지화 과정에서 졸속 처리되어 독도 반환 명시가 누락됨.' }
     ];
 
     // ==================== 2. 실전 문제 은행 (55문항: 객관식 35 + 단답형 20) ====================
@@ -1353,6 +1503,7 @@
     const STORAGE_KEY = 'kr_history_exam_2026_v3';
     let state = {
       activeTab: 'summary',
+      chronoEra: 'all',
       summaryUnit: 'all',
       quizUnit: 'all',
       quizDiff: 'all',
@@ -1380,13 +1531,13 @@
     };
 
     const SCARE_IMAGES = [
-      "./scare1.png",
-      "./scare2.png",
-      "./scare3.png",
-      "./scare4.png",
-      "./scare5.png",
-      "./scare6.png",
-      "./scare7.png"
+      "scare1.png",
+      "scare2.png",
+      "scare3.png",
+      "scare4.png",
+      "scare5.png",
+      "scare6.png",
+      "scare7.png"
     ];
 
     function createShuffledView(q) {
@@ -1467,7 +1618,7 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ['summary', 'quiz', 'exam', 'tools', 'review'].forEach(t => {
+      ['summary', 'chrono', 'quiz', 'exam', 'tools', 'review'].forEach(t => {
         const view = document.getElementById('view-' + t);
         const btn = document.getElementById('tab-btn-' + t);
         if (t === tabName) {
@@ -1480,6 +1631,7 @@
           btn.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
         }
       });
+      if (tabName === 'chrono') renderChronoTimeline();
       if (tabName === 'review') renderReviewTab();
       if (tabName === 'exam' && state.examQuestions.length === 0) generateExamSheet();
     }
@@ -1532,6 +1684,51 @@
     }
 
     // ==================== 6. TAB 2: 난이도별 퀴즈 & 보기 셔플 재풀이 ====================
+    function renderChronoTimeline() {
+      const container = document.getElementById('chrono-timeline-container');
+      const countBadge = document.getElementById('chrono-count-badge');
+      if (!container) return;
+
+      const era = state.chronoEra || 'all';
+      const items = era === 'all'
+        ? CHRONO_TIMELINE_DATA
+        : CHRONO_TIMELINE_DATA.filter(item => item.era === era);
+
+      if (countBadge) countBadge.textContent = `총 ${items.length}개 사건`;
+
+      document.querySelectorAll('.chrono-era-btn').forEach(btn => {
+        const active = btn.dataset.era === era;
+        btn.className = active
+          ? 'chrono-era-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition'
+          : 'chrono-era-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      const eraColors = {
+        e1: 'bg-sky-100 text-sky-800 border-sky-200',
+        e2: 'bg-amber-100 text-amber-800 border-amber-200',
+        e3: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        dokdo: 'bg-violet-100 text-violet-800 border-violet-200'
+      };
+
+      container.innerHTML = `
+        <div class="relative border-l-2 border-indigo-200 ml-3 sm:ml-4 space-y-4 pl-5 sm:pl-6 py-1">
+          ${items.map(item => `
+            <div class="relative group">
+              <span class="absolute -left-[27px] sm:-left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-600 border-2 border-white shadow"></span>
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-sm p-3.5 transition">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-extrabold tracking-tight">${item.date}</span>
+                  <span class="px-2 py-0.5 rounded-md border text-[11px] font-bold ${eraColors[item.era] || 'bg-slate-100 text-slate-700'}">${item.unit}</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.title}</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function applyQuizFilters(shouldShuffle = false) {
       let list = QUESTIONS_DATA.filter(q => {
         if (state.quizUnit !== 'all' && q.unit !== state.quizUnit) return false;
@@ -2198,10 +2395,36 @@
           } catch (e) {}
         }
         document.getElementById('visitor-count').textContent = list.length;
+        const targetSelect = document.getElementById('lock-target-select');
+        if (targetSelect) {
+          const prevVal = targetSelect.value;
+          const uniqueNames = [...new Set(list.map(v => v.name).filter(n => n && n !== '전시우'))];
+          targetSelect.innerHTML = '<option value="__ALL__">전체 (모두 잠금)</option>' +
+            uniqueNames.map(n => `<option value="${n}">${n}</option>`).join('');
+          if (prevVal && (prevVal === '__ALL__' || uniqueNames.includes(prevVal))) {
+            targetSelect.value = prevVal;
+          }
+        }
         if (list.length === 0) {
           ul.innerHTML = '<li class="text-slate-400 text-center py-3">아직 접속 기록이 없습니다.</li>';
         } else {
-          ul.innerHTML = list.map((v, i) => `<li class="flex justify-between items-center py-1 border-b border-slate-50 last:border-0"><span class="font-bold text-slate-800">${i+1}. ${v.name}</span><span class="text-[11px] text-slate-400">${v.time || ''}</span></li>`).join('');
+          ul.innerHTML = list.map((v, i) => `
+            <li class="flex justify-between items-center py-1 border-b border-slate-50 last:border-0 gap-1">
+              <span class="font-bold text-slate-800 truncate">${i+1}. ${v.name}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] text-slate-400">${v.time || ''}</span>
+                ${v.name !== '전시우' ? `<button type="button" data-pick-lock="${v.name}" class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 hover:bg-rose-100 text-[10px] font-bold">선택</button>` : ''}
+              </div>
+            </li>
+          `).join('');
+          ul.querySelectorAll('[data-pick-lock]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const name = btn.dataset.pickLock;
+              document.getElementById('lock-target-input').value = name;
+              if (targetSelect) targetSelect.value = name;
+              showToast(`잠금 대상으로 '${name}' 선택됨`);
+            });
+          });
         }
       };
 
@@ -2216,6 +2439,12 @@
         const val = nameInput.value.trim();
         if (!val) {
           showToast('이름을 입력해 주세요!');
+          nameInput.focus();
+          return;
+        }
+        if (val.length < 3) {
+          showToast('이름은 3글자 이상 입력해 주세요!');
+          nameInput.focus();
           return;
         }
         if (val === '전시우') {
@@ -2241,6 +2470,7 @@
         state.userName = val;
         addVisitor(val);
         nameModal.classList.add('hidden');
+        syncLockUI();
       };
 
       startBtn.addEventListener('click', submitName);
@@ -2259,6 +2489,129 @@
         renderVisitors();
         showToast('접속자 기록을 비웠습니다.');
       });
+
+      const LOCK_KEY = 'kr_history_lock_v1';
+      const getLockState = () => {
+        try {
+          const raw = localStorage.getItem(LOCK_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      };
+      const saveLockState = (obj) => {
+        try {
+          if (!obj) localStorage.removeItem(LOCK_KEY);
+          else localStorage.setItem(LOCK_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      };
+      const formatRemaining = (ms) => {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      };
+      const syncLockUI = () => {
+        const lockObj = getLockState();
+        const overlay = document.getElementById('lock-overlay');
+        const overlayTarget = document.getElementById('lock-overlay-target');
+        const overlayMsg = document.getElementById('lock-overlay-msg');
+        const countdownEl = document.getElementById('lock-countdown');
+        const statusEl = document.getElementById('admin-lock-status');
+        if (!lockObj || !lockObj.lockUntil || Date.now() >= lockObj.lockUntil) {
+          if (lockObj) saveLockState(null);
+          if (overlay) overlay.classList.add('hidden');
+          if (statusEl) {
+            statusEl.textContent = '해제됨';
+            statusEl.className = 'text-[11px] font-bold text-slate-500';
+          }
+          return;
+        }
+        const rem = lockObj.lockUntil - Date.now();
+        const timeText = formatRemaining(rem);
+        const targetName = lockObj.targetName || '__ALL__';
+        const targetLabel = targetName === '__ALL__' ? '전체' : targetName;
+        if (statusEl) {
+          statusEl.textContent = `[${targetLabel}] 잠금 (${timeText})`;
+          statusEl.className = 'text-[11px] font-bold text-rose-600';
+        }
+        const curName = (state.userName || '').trim();
+        const isAdmin = curName === '전시우';
+        const isTargetMatched = !isAdmin && (
+          targetName === '__ALL__' ||
+          (curName && (curName === targetName || curName.includes(targetName)))
+        );
+        if (!isTargetMatched) {
+          if (overlay) overlay.classList.add('hidden');
+          return;
+        }
+        if (overlayTarget) overlayTarget.textContent = `잠금 대상: ${targetLabel}`;
+        if (countdownEl) countdownEl.textContent = timeText;
+        if (overlayMsg) {
+          if (lockObj.msg) {
+            overlayMsg.textContent = lockObj.msg;
+            overlayMsg.classList.remove('hidden');
+          } else {
+            overlayMsg.textContent = '';
+            overlayMsg.classList.add('hidden');
+          }
+        }
+        if (overlay) overlay.classList.remove('hidden');
+      };
+
+      document.getElementById('lock-target-select').addEventListener('change', e => {
+        const val = e.target.value;
+        document.getElementById('lock-target-input').value = val === '__ALL__' ? '' : val;
+      });
+
+      document.querySelectorAll('.lock-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('lock-minutes-input').value = btn.dataset.mins;
+        });
+      });
+
+      document.getElementById('btn-start-lock').addEventListener('click', () => {
+        const mins = parseInt(document.getElementById('lock-minutes-input').value, 10);
+        if (!mins || mins < 1) {
+          showToast('1분 이상의 숫자를 입력해 주세요.');
+          return;
+        }
+        const typedTarget = document.getElementById('lock-target-input').value.trim();
+        const selectTarget = document.getElementById('lock-target-select').value;
+        const targetName = typedTarget || selectTarget || '__ALL__';
+        const checkedRadio = document.querySelector('input[name="lock-msg-mode"]:checked');
+        const msg = checkedRadio ? checkedRadio.value : '이름 제대로 설정하시오';
+        saveLockState({ lockUntil: Date.now() + mins * 60 * 1000, msg, targetName });
+        document.getElementById('visitor-dropdown').classList.add('hidden');
+        syncLockUI();
+        const label = targetName === '__ALL__' ? '전체' : targetName;
+        showToast(`[${label}] ${mins}분 잠금을 설정했습니다.`);
+      });
+
+      document.getElementById('btn-clear-lock').addEventListener('click', () => {
+        saveLockState(null);
+        syncLockUI();
+        showToast('잠금을 해제했습니다.');
+      });
+
+      const unlockWithPw = () => {
+        const pwEl = document.getElementById('lock-admin-pw');
+        if (pwEl.value.trim() === '0529') {
+          pwEl.value = '';
+          saveLockState(null);
+          syncLockUI();
+          showToast('관리자 권한으로 잠금을 해제했습니다.');
+        } else {
+          showToast('비밀번호가 틀렸습니다!');
+          pwEl.value = '';
+          pwEl.focus();
+        }
+      };
+      document.getElementById('btn-unlock-admin').addEventListener('click', unlockWithPw);
+      document.getElementById('lock-admin-pw').addEventListener('keydown', e => {
+        if (e.key === 'Enter') unlockWithPw();
+      });
+
+      syncLockUI();
+      setInterval(syncLockUI, 1000);
 
       const toggleScareBtn = document.getElementById('btn-toggle-scare');
       const updateScareBtnUI = () => {
@@ -2289,6 +2642,13 @@
       renderFlashcard();
 
       document.getElementById('tab-btn-summary').addEventListener('click', () => switchTab('summary'));
+      document.getElementById('tab-btn-chrono').addEventListener('click', () => switchTab('chrono'));
+      document.querySelectorAll('.chrono-era-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.chronoEra = btn.dataset.era;
+          renderChronoTimeline();
+        });
+      });
       document.getElementById('tab-btn-quiz').addEventListener('click', () => switchTab('quiz'));
       document.getElementById('tab-btn-exam').addEventListener('click', () => switchTab('exam'));
       document.getElementById('tab-btn-tools').addEventListener('click', () => switchTab('tools'));
@@ -2368,9 +2728,9 @@
       <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl">史</div>
       <div>
         <h2 class="text-lg font-extrabold text-slate-900">한국사 2차 정기시험 마스터</h2>
-        <p class="text-xs text-slate-500 mt-1">학습을 시작하기 전에 이름을 입력해 주세요.</p>
+        <p class="text-xs text-slate-500 mt-1">학습을 시작하기 전에 이름(<strong>3글자 이상</strong>)을 입력해 주세요.</p>
       </div>
-      <input id="user-name-input" type="text" placeholder="이름을 입력하세요" maxlength="20"
+      <input id="user-name-input" type="text" placeholder="이름을 입력하세요 (3글자 이상)" maxlength="20"
         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       <div id="admin-pw-box" class="hidden space-y-2">
         <p class="text-xs font-bold text-indigo-700">관리자 확인 비밀번호를 입력하세요.</p>
@@ -2392,6 +2752,27 @@
       class="mt-4 px-6 py-2.5 rounded-xl bg-white text-slate-950 font-extrabold text-sm hover:bg-slate-200 transition">
       닫고 계속 풀기
     </button>
+  </div>
+
+  <!-- 관리자 몇 분 잠금 오버레이 -->
+  <div id="lock-overlay" class="fixed inset-0 z-[70] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-3xl">🔒</div>
+      <div class="space-y-1.5">
+        <h2 class="text-lg font-extrabold text-white">잠시 잠금 상태입니다</h2>
+        <p id="lock-overlay-target" class="text-xs font-bold text-rose-300"></p>
+        <p id="lock-overlay-msg" class="text-base sm:text-lg font-extrabold text-amber-300"></p>
+        <p class="text-xs text-slate-300">남은 시간: <span id="lock-countdown" class="font-mono font-extrabold text-white text-sm">00:00</span></p>
+      </div>
+      <div class="pt-3 border-t border-slate-800 space-y-2">
+        <p class="text-[11px] text-slate-400">관리자 잠금 해제</p>
+        <div class="flex gap-1.5">
+          <input id="lock-admin-pw" type="password" placeholder="관리자 비밀번호" maxlength="10"
+            class="flex-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs text-center font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="btn-unlock-admin" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">해제</button>
+        </div>
+      </div>
+    </div>
   </div>
 
 </body>
