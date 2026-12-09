@@ -103,7 +103,7 @@
             <div>
               <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
                 <span class="text-xs font-extrabold text-slate-900">👥 접속자 기록</span>
-                <button id="btn-clear-visitors" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline">비우기</button>
+                <button id="btn-clear-visitors" type="button" class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold transition">🗑️ 기록 지우기</button>
               </div>
               <ul id="visitor-list" class="max-h-44 overflow-y-auto space-y-1 text-xs text-slate-700"></ul>
             </div>
@@ -2361,12 +2361,26 @@
       // ★ 다른 기기 실시간 접속자 기록을 보려면 아래 따옴표 안에 구글 Apps Script 웹 앱 URL을 붙여넣으세요!
       const VISITOR_API_URL = 'https://script.google.com/macros/s/AKfycbxFIHSA81z-_0rgndbu-0kI2vBzASAe4n7eMzhW-SKVNUa4AwieQYR1jPaG8YXH3b6q/exec';
       const VISITOR_KEY = 'kr_history_visitors_v1';
+      const DELETED_VISITOR_KEY = 'kr_history_deleted_visitors_v1';
+
+      const getDeletedVisitorKeys = () => {
+        try { return JSON.parse(localStorage.getItem(DELETED_VISITOR_KEY) || '[]'); } catch (e) { return []; }
+      };
+      const addDeletedVisitorKey = (name, time) => {
+        try {
+          const arr = getDeletedVisitorKeys();
+          const key = `${name}__${time || ''}`;
+          if (!arr.includes(key)) arr.push(key);
+          localStorage.setItem(DELETED_VISITOR_KEY, JSON.stringify(arr.slice(-300)));
+        } catch (e) {}
+      };
 
       const getLocalVisitors = () => {
         try { return JSON.parse(localStorage.getItem(VISITOR_KEY) || '[]'); } catch (e) { return []; }
       };
 
       const addVisitor = async (name) => {
+        if (String(name || '').trim() === '전시우') return;
         const now = new Date();
         const timeStr = `${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
         try {
@@ -2394,6 +2408,12 @@
             }
           } catch (e) {}
         }
+        const deletedKeys = getDeletedVisitorKeys();
+        list = list.filter(v => {
+          if (!v || !v.name || String(v.name).trim() === '전시우') return false;
+          const k = `${v.name}__${v.time || ''}`;
+          return !deletedKeys.includes(k);
+        });
         document.getElementById('visitor-count').textContent = list.length;
         const targetSelect = document.getElementById('lock-target-select');
         if (targetSelect) {
@@ -2411,9 +2431,10 @@
           ul.innerHTML = list.map((v, i) => `
             <li class="flex justify-between items-center py-1 border-b border-slate-50 last:border-0 gap-1">
               <span class="font-bold text-slate-800 truncate">${i+1}. ${v.name}</span>
-              <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex items-center gap-1 shrink-0">
                 <span class="text-[11px] text-slate-400">${v.time || ''}</span>
-                ${v.name !== '전시우' ? `<button type="button" data-pick-lock="${v.name}" class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 hover:bg-rose-100 text-[10px] font-bold">선택</button>` : ''}
+                <button type="button" data-pick-lock="${v.name}" class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-[10px] font-bold">선택</button>
+                <button type="button" data-del-name="${v.name}" data-del-time="${v.time || ''}" title="이 기록만 지우기" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 text-[10px] font-bold">✕</button>
               </div>
             </li>
           `).join('');
@@ -2423,6 +2444,24 @@
               document.getElementById('lock-target-input').value = name;
               if (targetSelect) targetSelect.value = name;
               showToast(`잠금 대상으로 '${name}' 선택됨`);
+            });
+          });
+          ul.querySelectorAll('[data-del-name]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const delName = btn.dataset.delName;
+              const delTime = btn.dataset.delTime || '';
+              addDeletedVisitorKey(delName, delTime);
+              try {
+                const localList = getLocalVisitors().filter(item => !(item.name === delName && (item.time || '') === delTime));
+                localStorage.setItem(VISITOR_KEY, JSON.stringify(localList));
+              } catch (e) {}
+              if (VISITOR_API_URL) {
+                try {
+                  await fetch(`${VISITOR_API_URL}?action=delete&name=${encodeURIComponent(delName)}&time=${encodeURIComponent(delTime)}`);
+                } catch (e) {}
+              }
+              await renderVisitors();
+              showToast(`'${delName}' 기록을 지웠습니다.`);
             });
           });
         }
@@ -2461,7 +2500,6 @@
             return;
           }
           state.userName = val;
-          addVisitor(val);
           document.getElementById('admin-visitor-wrap').classList.remove('hidden');
           renderVisitors();
           nameModal.classList.add('hidden');
@@ -2482,12 +2520,14 @@
         document.getElementById('visitor-dropdown').classList.toggle('hidden');
       });
       document.getElementById('btn-clear-visitors').addEventListener('click', async () => {
-        try { localStorage.removeItem(VISITOR_KEY); } catch (e) {}
+        try { localStorage.removeItem(VISITOR_KEY); localStorage.removeItem(DELETED_VISITOR_KEY); } catch (e) {}
+        document.getElementById('visitor-count').textContent = '0';
+        document.getElementById('visitor-list').innerHTML = '<li class="text-slate-400 text-center py-3">아직 접속 기록이 없습니다.</li>';
         if (VISITOR_API_URL) {
           try { await fetch(`${VISITOR_API_URL}?action=clear`); } catch (e) {}
         }
-        renderVisitors();
-        showToast('접속자 기록을 비웠습니다.');
+        await renderVisitors();
+        showToast('접속자 기록을 모두 지웠습니다.');
       });
 
       const LOCK_KEY = 'kr_history_lock_v1';
