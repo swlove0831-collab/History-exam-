@@ -11,6 +11,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="./history-banner.png" />
   <title>2026-2 한국사 2차 정기시험 마스터 (총정리 · 시험지 · 오답노트)</title>
+  <link rel="icon" type="image/png" href="dokdo-favicon.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,6 +73,11 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+  <!-- 독도 바탕화면 슬라이드쇼 레이어 -->
+  <div id="dokdo-bg-layer" class="fixed inset-0 z-0 pointer-events-none transition-opacity duration-700 no-print">
+    <img id="dokdo-bg-img" src="dokdo1.png" alt="독도 배경" class="w-full h-full object-cover transition-opacity duration-700" />
+    <div class="absolute inset-0 bg-slate-50/75 backdrop-blur-[1px]"></div>
+  </div>
 
   <!-- 상단 헤더 -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
@@ -155,6 +161,33 @@
       </div>
     </div>
 
+    <!-- 애국가 1~4절 & 브금/독도 배경 컨트롤 바 -->
+    <div class="bg-slate-50/90 border-t border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-extrabold shrink-0">🇰🇷 애국가</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-verse="0" class="anthem-verse-btn px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-100 text-indigo-800">1절</button>
+            <button type="button" data-verse="1" class="anthem-verse-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">2절</button>
+            <button type="button" data-verse="2" class="anthem-verse-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">3절</button>
+            <button type="button" data-verse="3" class="anthem-verse-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">4절</button>
+          </div>
+          <p id="anthem-lyrics-text" class="text-xs font-medium text-slate-700 leading-snug"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-toggle-bgm" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition">
+            🔇 브금 켜기
+          </button>
+          <button id="btn-toggle-bg" type="button" class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-300 text-sky-800 text-xs font-bold hover:bg-sky-100 transition">
+            🏝️ 바탕화면 켜짐
+          </button>
+          <button id="btn-next-bg" type="button" title="다음 독도 사진" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-100 transition">
+            🔄
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- 메인 탭 네비게이션 -->
     <nav class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-100">
       <button id="tab-btn-summary" class="tab-btn px-3.5 py-2.5 text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap">
@@ -179,7 +212,7 @@
   </header>
 
   <!-- 메인 콘텐츠 -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6">
     <!-- 히어로 배너 -->
     <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 mb-6 bg-slate-900 no-print">
       <img src="history-banner.png" alt="한국 현대사와 독도 일러스트" class="w-full h-36 sm:h-48 object-cover opacity-80" />
@@ -2870,6 +2903,156 @@
         state.cardIdx = 0; state.cardFlipped = false; renderFlashcard();
         showToast('암기 카드를 섞었습니다!');
       });
+
+      // ==================== 애국가 1~4절 BGM & 독도 바탕화면 ====================
+      const ANTHEM_VERSES = [
+        '1절: 동해 물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라 만세 / (후렴) 무궁화 삼천리 화려 강산 대한 사람 대한으로 길이 보전하세',
+        '2절: 남산 위에 저 소나무 철갑을 두른 듯 바람 서리 불변함은 우리 기상일세 / (후렴) 무궁화 삼천리 화려 강산 대한 사람 대한으로 길이 보전하세',
+        '3절: 가을 하늘 공활한데 높고 구름 없이 밝은 달은 우리 가슴 일편단심일세 / (후렴) 무궁화 삼천리 화려 강산 대한 사람 대한으로 길이 보전하세',
+        '4절: 이 기상과 이 맘으로 충성을 다하여 괴로우나 즐거우나 나라 사랑하세 / (후렴) 무궁화 삼천리 화려 강산 대한 사람 대한으로 길이 보전하세'
+      ];
+      let currentVerse = 0;
+      const renderAnthemVerse = () => {
+        const lyricsEl = document.getElementById('anthem-lyrics-text');
+        if (lyricsEl) lyricsEl.textContent = ANTHEM_VERSES[currentVerse];
+        document.querySelectorAll('.anthem-verse-btn').forEach(btn => {
+          const active = Number(btn.dataset.verse) === currentVerse;
+          btn.className = active
+            ? 'anthem-verse-btn px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-100 text-indigo-800'
+            : 'anthem-verse-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100';
+        });
+      };
+      renderAnthemVerse();
+
+      document.querySelectorAll('.anthem-verse-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentVerse = Number(btn.dataset.verse);
+          renderAnthemVerse();
+        });
+      });
+
+      const NOTE_FREQ = {
+        D4: 293.66, E4: 329.63, 'F#4': 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, R: 0
+      };
+      const ANTHEM_NOTES = [
+        ['D4', 1],
+        ['G4', 1.5], ['F#4', 0.5], ['G4', 1], ['A4', 1],
+        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 1],
+        ['D4', 1], ['G4', 1], ['B4', 1], ['A4', 1],
+        ['A4', 2], ['R', 1], ['D4', 1],
+        ['G4', 1.5], ['F#4', 0.5], ['G4', 1], ['A4', 1],
+        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 1],
+        ['D4', 1], ['G4', 1], ['F#4', 1], ['G4', 1],
+        ['G4', 3], ['R', 1],
+        ['D5', 1.5], ['B4', 0.5], ['G4', 1], ['A4', 1],
+        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 1],
+        ['D4', 1], ['G4', 1], ['B4', 1], ['A4', 1],
+        ['A4', 2], ['D4', 1], ['D5', 1],
+        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['B4', 1],
+        ['D5', 1.5], ['C5', 0.5], ['B4', 1], ['A4', 1],
+        ['G4', 3], ['R', 1]
+      ];
+      let audioCtx = null;
+      let bgmPlaying = false;
+      let bgmTimer = null;
+      let bgmNoteIdx = 0;
+
+      const playTone = (freq, durSec) => {
+        if (!audioCtx || !freq) return;
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.92);
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durSec);
+        osc2.stop(now + durSec);
+      };
+
+      const stepBgm = () => {
+        if (!bgmPlaying) return;
+        const [noteName, beats] = ANTHEM_NOTES[bgmNoteIdx];
+        const beatMs = 560;
+        const durMs = beats * beatMs;
+        playTone(NOTE_FREQ[noteName] || 0, durMs / 1000);
+        bgmNoteIdx++;
+        if (bgmNoteIdx >= ANTHEM_NOTES.length) {
+          bgmNoteIdx = 0;
+          currentVerse = (currentVerse + 1) % 4;
+          renderAnthemVerse();
+        }
+        bgmTimer = setTimeout(stepBgm, durMs);
+      };
+
+      const bgmBtn = document.getElementById('btn-toggle-bgm');
+      bgmBtn.addEventListener('click', () => {
+        if (!bgmPlaying) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) { showToast('이 브라우저에서는 오디오 재생을 지원하지 않습니다.'); return; }
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          bgmPlaying = true;
+          bgmNoteIdx = 0;
+          bgmBtn.textContent = '🔊 브금 끄기';
+          bgmBtn.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 border border-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition';
+          stepBgm();
+        } else {
+          bgmPlaying = false;
+          clearTimeout(bgmTimer);
+          bgmBtn.textContent = '🔇 브금 켜기';
+          bgmBtn.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition';
+        }
+      });
+
+      const DOKDO_BG_IMAGES = [
+        'dokdo1.png',
+        'dokdo2.png',
+        'dokdo3.png'
+      ];
+      let dokdoBgEnabled = true;
+      let dokdoBgIdx = 0;
+      const dokdoLayer = document.getElementById('dokdo-bg-layer');
+      const dokdoImg = document.getElementById('dokdo-bg-img');
+      const bgBtn = document.getElementById('btn-toggle-bg');
+
+      const updateDokdoBgUI = () => {
+        if (dokdoLayer) dokdoLayer.classList.toggle('hidden', !dokdoBgEnabled);
+        if (bgBtn) {
+          bgBtn.textContent = dokdoBgEnabled ? '🏝️ 바탕화면 켜짐' : '🖼️ 바탕화면 꺼짐';
+          bgBtn.className = dokdoBgEnabled
+            ? 'px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-300 text-sky-800 text-xs font-bold hover:bg-sky-100 transition'
+            : 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-100 transition';
+        }
+      };
+      const nextDokdoBg = () => {
+        if (!dokdoBgEnabled || !dokdoImg) return;
+        dokdoBgIdx = (dokdoBgIdx + 1) % DOKDO_BG_IMAGES.length;
+        dokdoImg.style.opacity = '0.35';
+        setTimeout(() => {
+          dokdoImg.src = DOKDO_BG_IMAGES[dokdoBgIdx];
+          dokdoImg.style.opacity = '1';
+        }, 250);
+      };
+      bgBtn.addEventListener('click', () => {
+        dokdoBgEnabled = !dokdoBgEnabled;
+        updateDokdoBgUI();
+      });
+      document.getElementById('btn-next-bg').addEventListener('click', () => {
+        if (!dokdoBgEnabled) { dokdoBgEnabled = true; updateDokdoBgUI(); }
+        nextDokdoBg();
+      });
+      setInterval(nextDokdoBg, 8000);
 
       document.getElementById('btn-clear-wrong').addEventListener('click', () => {
         state.wrongIds = []; state.wrongRetryMap = {};
