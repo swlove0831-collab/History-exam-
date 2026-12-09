@@ -2161,27 +2161,47 @@
 
     // ==================== 10. 초기화 ====================
     document.addEventListener('DOMContentLoaded', () => {
+      // ★ 다른 기기 실시간 접속자 기록을 보려면 아래 따옴표 안에 구글 Apps Script 웹 앱 URL을 붙여넣으세요!
+      const VISITOR_API_URL = 'https://script.google.com/macros/s/AKfycbxFIHSA81z-_0rgndbu-0kI2vBzASAe4n7eMzhW-SKVNUa4AwieQYR1jPaG8YXH3b6q/exec';
       const VISITOR_KEY = 'kr_history_visitors_v1';
-      const getVisitors = () => {
+
+      const getLocalVisitors = () => {
         try { return JSON.parse(localStorage.getItem(VISITOR_KEY) || '[]'); } catch (e) { return []; }
       };
-      const addVisitor = (name) => {
+
+      const addVisitor = async (name) => {
+        const now = new Date();
+        const timeStr = `${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
         try {
-          const list = getVisitors();
-          const now = new Date();
-          const timeStr = `${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          const list = getLocalVisitors();
           list.unshift({ name, time: timeStr });
           localStorage.setItem(VISITOR_KEY, JSON.stringify(list.slice(0, 100)));
         } catch (e) {}
+        if (VISITOR_API_URL) {
+          try {
+            await fetch(`${VISITOR_API_URL}?action=add&name=${encodeURIComponent(name)}&time=${encodeURIComponent(timeStr)}`);
+          } catch (e) {}
+        }
       };
-      const renderVisitors = () => {
-        const list = getVisitors();
-        document.getElementById('visitor-count').textContent = list.length;
+
+      const renderVisitors = async () => {
         const ul = document.getElementById('visitor-list');
+        let list = getLocalVisitors();
+        if (VISITOR_API_URL) {
+          ul.innerHTML = '<li class="text-slate-400 text-center py-3">실시간 목록 불러오는 중...</li>';
+          try {
+            const res = await fetch(`${VISITOR_API_URL}?action=list`);
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data)) list = data;
+            }
+          } catch (e) {}
+        }
+        document.getElementById('visitor-count').textContent = list.length;
         if (list.length === 0) {
           ul.innerHTML = '<li class="text-slate-400 text-center py-3">아직 접속 기록이 없습니다.</li>';
         } else {
-          ul.innerHTML = list.map((v, i) => `<li class="flex justify-between items-center py-1 border-b border-slate-50 last:border-0"><span class="font-bold text-slate-800">${i+1}. ${v.name}</span><span class="text-[11px] text-slate-400">${v.time}</span></li>`).join('');
+          ul.innerHTML = list.map((v, i) => `<li class="flex justify-between items-center py-1 border-b border-slate-50 last:border-0"><span class="font-bold text-slate-800">${i+1}. ${v.name}</span><span class="text-[11px] text-slate-400">${v.time || ''}</span></li>`).join('');
         }
       };
 
@@ -2231,8 +2251,11 @@
         renderVisitors();
         document.getElementById('visitor-dropdown').classList.toggle('hidden');
       });
-      document.getElementById('btn-clear-visitors').addEventListener('click', () => {
+      document.getElementById('btn-clear-visitors').addEventListener('click', async () => {
         try { localStorage.removeItem(VISITOR_KEY); } catch (e) {}
+        if (VISITOR_API_URL) {
+          try { await fetch(`${VISITOR_API_URL}?action=clear`); } catch (e) {}
+        }
         renderVisitors();
         showToast('접속자 기록을 비웠습니다.');
       });
