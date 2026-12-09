@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="2026-2 1학년 한국사 2차 정기시험 1~10단원·독도·개헌사 총정리 및 실전 문제풀이 사이트" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="한국사 2차 정기시험 마스터 (총정리 & 실전 문제풀이)" />
+  <meta property="og:description" content="프린트 1~10단원 빈칸 암기, 1~9차 개헌 총정리, 기출·예상 문제 32문항 풀기!" />
+  <meta property="og:image" content="./history-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="./history-banner.png" />
+  <title>2026-2 한국사 2차 정기시험 마스터 (1~10단원·독도 총정리 & 문제풀이)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .blank-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 2px 10px;
+      margin: 0 2px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92em;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+    .blank-hidden {
+      background-color: #e0e7ff;
+      color: transparent;
+      border: 1.5px dashed #6366f1;
+      user-select: none;
+      position: relative;
+    }
+    .blank-hidden::after {
+      content: '클릭';
+      color: #4f46e5;
+      font-size: 0.78em;
+      font-weight: 600;
+      position: absolute;
+    }
+    .blank-revealed {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 헤더 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">史</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">한국사 2차 정기시험 마스터</h1>
+          <p class="text-xs text-slate-500">프린트 1~10단원 · 독도 · 개헌사 완벽 대비</p>
+        </div>
+      </div>
+
+      <!-- 학습 현황 배지 -->
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+          풀이 <span id="stat-solved" class="text-indigo-600">0</span>문항
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">
+          정답률 <span id="stat-accuracy">0%</span>
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold">
+          오답 <span id="stat-wrong">0</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 메인 탭 네비게이션 -->
+    <nav class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-100">
+      <button id="tab-btn-summary" class="tab-btn px-4 py-2.5 text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap">
+        📖 단원별 총정리 &amp; 빈칸 암기
+      </button>
+      <button id="tab-btn-quiz" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        📝 실전 문제 풀이 (<span id="quiz-total-badge">0</span>문항)
+      </button>
+      <button id="tab-btn-review" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        🔥 오답 노트 &amp; 개헌·연표
+      </button>
+    </nav>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- 히어로 배너 -->
+    <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 mb-6 bg-slate-900">
+      <img src="./history-banner.png" alt="한국 현대사와 독도 일러스트" class="w-full h-36 sm:h-48 object-cover opacity-80" />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent flex flex-col justify-end p-4 sm:p-6">
+        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-amber-400/90 text-slate-950 text-[11px] font-extrabold mb-1.5">2026-2 1학년 한국사 2차 정기시험 대비</span>
+        <h2 class="text-white text-lg sm:text-2xl font-extrabold tracking-tight">광복에서 오늘날까지 · 대한민국 현대사 &amp; 독도 마스터</h2>
+        <p class="text-slate-200 text-xs sm:text-sm mt-0.5">빈칸을 클릭해 암기하고, 기출·단답형 32문항으로 실전 감각을 완성하세요.</p>
+      </div>
+    </div>
+
+
+    <!-- ==================== TAB 1: 총정리 & 빈칸 암기 ==================== -->
+    <section id="view-summary" class="space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="summary-unit-filter" class="text-sm font-bold text-slate-700">단원 선택:</label>
+          <select id="summary-unit-filter" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 단원 보기 (1~10단원 + 독도)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-hide-all-blanks" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+            🙈 빈칸 전체 가리기
+          </button>
+          <button id="btn-show-all-blanks" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+            👀 빈칸 정답 전체 보기
+          </button>
+        </div>
+      </div>
+
+      <div id="summary-cards-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 실전 문제 풀이 ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- 퀴즈 설정 바 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="quiz-unit-filter" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">전체 범위</option>
+            </select>
+            <select id="quiz-type-filter" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">전체 유형 (객관식 + 단답형)</option>
+              <option value="past">⭐ 프린트 수록 기출만</option>
+              <option value="mcq">객관식만</option>
+              <option value="short">빈칸 단답형만</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-shuffle-quiz" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              🔀 문제 섞기
+            </button>
+            <button id="btn-reset-quiz" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 transition">
+              ↺ 기록 초기화
+            </button>
+          </div>
+        </div>
+
+        <!-- 진행바 -->
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="quiz-progress-text" class="text-xs font-bold text-slate-600 whitespace-nowrap">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- 문제 카드 영역 -->
+      <div id="quiz-card-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm"></div>
+
+      <!-- 문제 네비게이션 미니맵 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <p class="text-xs font-bold text-slate-500 mb-2.5">문항 바로가기 (파랑: 현재 / 초록: 정답 / 빨강: 오답)</p>
+        <div id="quiz-minimap" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 오답 노트 & 개헌·연표 ==================== -->
+    <section id="view-review" class="hidden space-y-6">
+      <!-- 오답 노트 섹션 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">🔥 나만의 오답 노트</h2>
+            <p class="text-xs text-slate-500">틀린 문제가 자동으로 저장됩니다. 다시 풀고 맞히면 오답에서 제거할 수 있어요.</p>
+          </div>
+          <button id="btn-clear-wrong" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            오답 전체 비우기
+          </button>
+        </div>
+        <div id="wrong-list-container" class="space-y-3"></div>
+      </div>
+
+      <!-- 개헌 1~9차 총정리 표 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">⚖️ 대한민국 개헌(제헌 ~ 9차) 시험 단골 표</h2>
+          <p class="text-xs text-slate-500">선출 방식 변화: 간선(제헌) → 직선(1·2차) → 내각제(3·4차) → 직선(5·6차) → 간선(7·8차) → 직선(9차)</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5 font-bold whitespace-nowrap">차수(연도)</th>
+                <th class="p-2.5 font-bold whitespace-nowrap">명칭/정부</th>
+                <th class="p-2.5 font-bold">핵심 내용 (선출·임기·특징)</th>
+              </tr>
+            </thead>
+            <tbody id="constitution-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-lg toast-enter"></div>
+
+  <script>
+    // ==================== 1. 단원별 총정리 데이터 (프린트 1~10 + 독도) ====================
+    const UNITS_DATA = [
+      {
+        id: 'u1',
+        title: '1. 대한민국 정부 수립과 반공체제의 강화',
+        badge: '프린트 1~2p',
+        important: '5·10 총선거(198석 선출 이유), 제헌 헌법(임시정부 계승·간선제·농지분배), 반민특위 와해 과정(프락치 사건), 농지개혁법(유상매입·유상분배·3정보 상한)이 핵심!',
+        items: [
+          '<strong>5·10 총선거(1948.5.10)</strong>: 최초의 보통·평등·직접·비밀 선거. 300석 중 북한 몫 100석 공석, 남한 200석 배정 중 제주도 {{2석}}(북제주 갑·을)은 4·3 사건으로 공석 → 실제 {{198석}} 선출. 정당보다 {{무소속}}(85석) 다수 당선.',
+          '<strong>제헌 헌법(1948.7.17)</strong>: {{대한민국 임시정부}}의 법통 계승. 삼권분립, 대통령 중심제 채택(이승만 대통령, 이시영 부통령). 대통령은 국회에서 뽑는 {{간선제}}. 제86조에 {{농지 분배}} 명시, 제101조에 친일파 처벌 특별법 근거 마련.',
+          '<strong>정부 수립(1948.8.15) &amp; 북한(1948.9.9)</strong>: 북한은 김일성 중심 북조선 임시인민위원회 조직(1946.2) 후 {{토지개혁}}(5정보 초과 무상몰수·무상분배) 실시 → 1948.9.9 조선민주주의인민공화국 수립.',
+          '<strong>반공 체제 강화</strong>: 제주 4·3 사건 진압 출동을 거부한 {{여수·순천 10·19 사건}}("통일 정부 수립" 주장). 사상 전향자 통제 목적의 {{국민보도연맹}} 조직.',
+          '<strong>반민특위 좌절(1948.10~)</strong>: 반민족행위 처벌법 제정 후 활동했으나, 이승만 정부는 친일파 청산보다 {{반공}}을 강조. 주도 의원들을 간첩 혐의로 체포한 {{국회 프락치 사건}}과 반민법 공소시효 단축으로 조기 해체.',
+          '<strong>농지개혁법(1949.6)</strong>: {{유상 매입, 유상 분배}} 원칙, 한 가구당 {{3정보}} 소유 상한, {{경자유전}} 실현. (한계: 지주의 사전 현금 처분, 임야 등 농지 외 토지 제외)'
+        ]
+      },
+      {
+        id: 'u2',
+        title: '2. 한국 전쟁과 남북 분단의 고착화',
+        badge: '프린트 3~4p',
+        important: '전쟁 배경(애치슨 라인·샌프란시스코 조약), 전개 순서(낙동강→인천상륙→압록강→중공군 개입→1·4후퇴→정전협정), 결과(한미 상호 방위 조약, 민간인 학살)를 순서대로 암기!',
+        items: [
+          '<strong>전쟁 배경</strong>: 미·소 {{냉전}} 심화 및 핵무기 경쟁. 미국은 일본을 {{반공}} 기지로 삼기 위해 {{샌프란시스코}} 강화조약(1951) 추진. {{애치슨}} 선언(1950.1)에서 극동방위선에 한국과 타이완 배제. 북한은 소련·중국과 비밀 군사 협정.',
+          '<strong>전개 과정(4단계)</strong>: ① {{북한군}} 남침(1950.6.25) → 국군 낙동강 방어선 → ② {{유엔군}} 참전 및 {{인천}} 상륙 작전(1950.9) → 서울 수복·압록강 진출 → ③ {{중국군}}(중공군) 참전 → 1·4 후퇴(1951.1) 및 서울 재수복 → ④ 38도선 공방전 → {{정전 협정}}(1953.7.27).',
+          '<strong>정전 협정과 결과</strong>: 경제원조 및 {{한미 상호 방위 조약}} 체결을 조건으로 합의. 군사분계선·비무장지대(DMZ) 설정, 포로 송환은 {{자유의사}} 존중(반공 포로 석방).',
+          '<strong>민간인 피해와 문학</strong>: {{국민보도연맹 사건}}, 미군에 의한 {{노근리 학살 사건}}, 전쟁고아·이산가족, 기지촌 문제. 최인훈의 소설 {{광장}}(이명준의 중립국 선택).'
+        ]
+      },
+      {
+        id: 'u3',
+        title: '3. 이승만 정부의 장기 집권',
+        badge: '프린트 5~6p',
+        important: '발췌개헌(직선제) vs 사사오입 개헌(초대 대통령 중임 제한 폐지) 구분! 조봉암 진보당 사건과 전후 삼백 산업·귀속 재산 불하(재벌 형성) 필수!',
+        items: [
+          '<strong>전후 복구와 경제</strong>: 미국의 원조 물자(밀가루·설탕·면직물)로 {{삼백 산업}} 발달. 정부의 {{귀속 재산}} 민간 매각 과정에서 특혜 → 독점적 {{재벌}} 형성 및 {{정경 유착}} 발생. (북한은 전후 복구로 {{천리마}} 운동 추진)',
+          '<strong>발췌 개헌(1952, 1차)</strong>: 1950년 2대 총선에서 중도·무소속 다수 당선(거창 양민 학살, 국민 방위군 사건으로 여론 악화) → 이승만 {{자유당}} 창당 → 부산 계엄령 선포 후 국회 포위, 기립 표결로 {{직선제}} 개헌안 통과.',
+          '<strong>사사오입 개헌(1954, 2차)</strong>: 초대 대통령에 한해 {{중임(연임) 제한}} 폐지. 203명 중 가결정족수(136표)에서 1표 모자란 135표로 부결되었다가, 135.333…을 반올림({{사사오입}})해 통과 번복.',
+          '<strong>반공 독재 강화</strong>: 1956년 대선에서 무소속 {{조봉암}} 선전(부통령은 야당 장면 당선) → 조봉암이 {{진보당}} 창당 후 {{평화 통일론}} 주장 → 간첩 혐의로 사형({{진보당 사건}}, 1958). 비판 언론 {{경향신문}} 폐간, 국가보안법 개정(2·4 파동).'
+        ]
+      },
+      {
+        id: 'u4',
+        title: '4. 4·19 혁명과 장면 내각',
+        badge: '프린트 7p',
+        important: '3·15 부정선거 → 김주열 시신 → 4·19 혁명 → 4·26 이승만 하야! 이후 3차 개헌(내각책임제+양원제)과 장면 내각의 한계까지 연결!',
+        items: [
+          '<strong>3·15 부정선거(1960)</strong>: 고령의 이승만 대신 부통령에 자유당 {{이기붕}}을 당선시키기 위해 대규모 부정선거 자행(사전투표, 완장부대 등).',
+          '<strong>4·19 혁명</strong>: 마산 의거 중 실종된 {{김주열}} 학생의 시신이 최루탄이 눈에 박힌 채 발견되며 전국 확산 → 4월 19일 경무대 앞 총격 → 대학교수들의 {{시국 선언문}} 발표(4.25) → {{4월 26일}} 이승만 하야.',
+          '<strong>3차 개헌(1960.6) &amp; 장면 내각</strong>: {{양원제}} 국회(민의원·참의원)와 {{내각 책임제}}(의원 내각제) 채택. 제4대 대통령 윤보선, 국무총리 {{장면}}.',
+          '<strong>장면 내각의 성과와 한계</strong>: 경제 개발 5개년 계획안 수립, 지방자치제 실시, 부정선거 처벌을 위한 {{4차 개헌}}(소급입법). 그러나 처벌에 소극적이고 민중 요구(평화 통일 운동 등)에 적절히 대응하지 못함.'
+        ]
+      },
+      {
+        id: 'u5',
+        title: '5. 5·16 군사 정변과 유신 체제',
+        badge: '프린트 8~9p',
+        important: '한일협정(6·3 시위), 베트남 파병(브라운 각서), 3선 개헌(6차), 유신헌법(7차: 통일주체국민회의·긴급조치권), 유신 저항(3·1 민주구국선언·YH사건·부마항쟁)이 핵심!',
+        items: [
+          '<strong>5·16 군사 정변(1961)</strong>: 박정희 등 군부가 정권 장악 → 국가재건최고회의(3권 장악), {{중앙정보부}} 설치. {{5차 개헌}}(1962)으로 대통령 중심제·직선제·4년 1차 중임제 채택 → 1963년 제5대 대통령 박정희 당선.',
+          '<strong>한일 협정(1965) &amp; 6·3 시위(1964)</strong>: 김종필-오히라 비밀 메모, 3억 달러 무상·2억 달러 차관(식민 지배 사죄·배상 배제) → 학생·시민의 굴욕외교 반대 {{6·3 시위}}("민족적 민주주의 장례식").',
+          '<strong>베트남 파병(1964~73)</strong>: {{브라운 각서}}(1966)를 통해 국군 현대화 및 경제 차관 약속. (이면: 고엽제 피해, 민간인 성착취, {{라이따이한}} 문제)',
+          '<strong>3선 개헌(1969, 6차 개헌)</strong>: 대통령 {{3선(3기 연임)}} 허용 → 1971년 제7대 대통령 박정희 당선.',
+          '<strong>유신 헌법(1972.10, 7차 개헌)</strong>: 닉슨 독트린(냉전 완화)과 {{7·4 남북 공동 선언}} 악용. {{통일주체국민회의}}에서 간선, 임기 6년·{{중임 제한 없음}}, 국회의원 1/3 임명, {{국회 해산권}}, {{긴급 조치권}}으로 기본권 억압.',
+          '<strong>유신 체제 저항과 붕괴</strong>: 개헌 청원 100만인 서명 운동(장준하), 김대중 납치, 인혁당 사건, {{3·1 민주 구국 선언}}(1976, 명동 성당), {{YH 무역 사건}}(김영삼 제명), {{부마 민주 항쟁}}(1979) → {{10·26 사태}}(김재규가 박정희 피살).'
+        ]
+      },
+      {
+        id: 'u6',
+        title: '6. 경제 성장의 빛과 그늘',
+        badge: '프린트 10p',
+        important: '경제개발 5개년 계획(1차 경공업, 2차 경부고속도로·포항제철·8·3조치, 3·4차 중화학공업·석유파동)과 그늘(재벌 정경유착, 전태일 분신, 저곡가·새마을운동, 광주대단지 사건) 구분!',
+        items: [
+          '<strong>제1차 경제 개발 5개년 계획(1962~66)</strong>: {{노동}} 집약적 경공업 육성. 한일협정 차관, {{서독}} 광부·간호사 파견, {{베트남}} 전쟁 파병(브라운 각서)으로 외화 조달.',
+          '<strong>제2차(1967~71)</strong>: 수출 급증, 포항 제철 공장·{{경부 고속 도로}} 건설. 기업 사채 동결 및 상환 유예를 단행한 {{8·3 조치}}(1972, 경제의 안정과 성장에 관한 긴급 명령).',
+          '<strong>제3·4차(1972~82)</strong>: 수출 주도형 {{중화학}} 공업(철강·화학·조선). {{1차 석유 파동}}은 중동 건설 붐으로 극복, {{2차 석유 파동}}은 물가 인상 등으로 큰 타격.',
+          '<strong>경제 개발의 빛과 그늘</strong>: ① 저금리·특혜 금융 지원으로 {{재벌}} 형성(정경유착), ② {{저임금}}·노동 억압 속 {{전태일 분신 사건}}(1970.11, "근로기준법을 준수하라!"), ③ {{저곡가}} 정책과 이농 → {{새마을 운동}}·함평 고구마 사건, ④ 판자촌 강제 이주에 반발한 {{광주 대단지 사건}}(1971, 현 성남).'
+        ]
+      },
+      {
+        id: 'u7',
+        title: '7. 12·12 쿠데타와 5·18 민주화 운동',
+        badge: '프린트 12~14p',
+        important: '12·12(하나회) → 서울의 봄 → 5·17 비상계엄 확대 → 5·18 전개 과정(전남대 → 21일 도청 집단 발포 & 시민군 → 22일 수습위 → 27일 상무충정작전)과 유네스코 세계기록유산!',
+        items: [
+          '<strong>12·12 쿠데타와 서울의 봄</strong>: 10·26 이후 최규하 대통령 선출, 전두환·노태우 중심 신군부 사조직 {{하나회}}의 군사 반란(1979.12.12). 이후 5·17 비상계엄 확대 전까지 민주화 열망이 분출한 {{서울의 봄}}.',
+          '<strong>5·18 민주화 운동 전개</strong>: 1980.5.18 {{전남대}} 앞에서 "전두환 퇴진, 비상계엄 해제" 시위 → 공수부대 강경 진압 → 5월 21일 전남도청 앞 집단 발포 → 무기 탈취한 {{시민군}} 등장 → 22일 {{시민 수습 대책 위원회}} 결성 → 27일 새벽 계엄군의 {{광주재진입작전}}(상무충정작전)으로 진압.',
+          '<strong>의의와 계승</strong>: 1995년 5·18 특별법 제정, 1997년 국가기념일 지정, 2011년 {{유네스코 세계기록유산}} 등재. (영화 <택시운전사>의 독일 기자 위르겐 힌츠페터·김사복, 소설 <소년이 온다>)'
+        ]
+      },
+      {
+        id: 'u8',
+        title: '8. 전두환 정권과 6월 민주항쟁',
+        badge: '프린트 15~17p',
+        important: '국보위 & 8차 개헌(7년 단임 간선제), 삼청교육대·보도지침·3S 유화책, 6월 항쟁(박종철 → 4·13 호헌 → 정의구현사제단 폭로 → 이한열 → 6·29 선언 → 9차 개헌 5년 단임 직선제)!',
+        items: [
+          '<strong>신군부 집권과 탄압</strong>: {{국가보위비상대책위원회}}(국보위) 설치. {{8차 개헌}}(1980)으로 임기 {{7년 단임}}, 대통령 선거인단 {{간선제}} 채택. 인권 탄압({{삼청교육대}}, {{보도지침}}을 통한 언론 통제, 녹화 사업)과 유화 정책(두발·교복·통금 해제, 프로야구 출범) 병행.',
+          '<strong>지속되는 민주화 운동</strong>: {{부산}} 미국 문화원 방화 사건(1982), {{신한민주당}}(1985 총선 제1야당, 직선제 개헌 요구).',
+          '<strong>1987년 6월 민주항쟁</strong>: 남영동 대공분실 {{박종철}} 고문치사 사건(은폐 조작) → {{4·13 호헌 조치}}(간선제 고수) → {{천주교 정의구현사제단}}의 고문치사 조작 폭로(5.18) → "호헌 철폐, 독재 타도" 전국 시위 → 6월 9일 {{이한열}} 열사 최루탄 피격.',
+          '<strong>결과</strong>: {{6·29 민주화 선언}}으로 직선제 개헌 약속 → {{9차 개헌}}(1987.10)으로 대통령 임기 {{5년 단임제}} 및 {{직선제}} 확립.'
+        ]
+      },
+      {
+        id: 'u9',
+        title: '9. 외환위기와 극복을 위한 노력',
+        badge: '프린트 18p',
+        important: '1980년대 3저 호황 → 우루과이 라운드·OECD 가입 → 1997 IMF 외환 위기 & 금모으기 운동 → 1987 노동자 대투쟁 & 민주노총(1995)과 비정규직 양극화!',
+        items: [
+          '<strong>3저 호황과 자유무역</strong>: 1980년대 후반 {{저달러·저유가·저금리}}에 힘입어 {{기술}}(자본) 집약 산업(자동차·반도체) 고도성장. 이후 {{우루과이 라운드}}(1993, 농산물 수입 자유화), {{OECD}} 가입(1996).',
+          '<strong>IMF 외환 위기(1997)와 극복</strong>: 외채에 의존한 기업 확장으로 외환 고갈 → IMF 구제 금융 협약 체결. 김대중 정부의 정리해고제·파견근로제 도입과 국민적 {{금 모으기}} 운동으로 2001년 조기 상환. (부작용: 실업자·비정규직 증가로 {{양극화}} 심화)',
+          '<strong>1987년 이후 노동 운동</strong>: 1987년 7~9월 {{노동자 대투쟁}} 전개 → 1995년 {{전국민주노동조합총연맹}}(민주노총) 결성 → 노동 정당 창당 및 국회 진출(2004).'
+        ]
+      },
+      {
+        id: 'u10',
+        title: '10. 민주주의의 발전과 평화적 통일 노력',
+        badge: '프린트 10단원(1~2p)',
+        important: '노태우(북방외교·남북기본합의서) → 김영삼(금융실명제·역사바로세우기·하나회 해체) → 김대중(최초 평화적 정권교체·햇볕정책·6·15 선언) → 노무현(10·4 선언·개성공단) 순서 완벽 암기!',
+        items: [
+          '<strong>노태우(1988~93)</strong>: {{북방 외교}}(소련·중국 수교), 남북한 {{UN 동시(공동) 가입}}(1991), {{남북 기본 합의서}}(1991), 한반도 비핵화 공동 선언(1992), 서울 88 올림픽.',
+          '<strong>김영삼(1993~98)</strong>: {{금융 실명제}}, 지방자치제 전면 실시, {{역사 바로 세우기}}(5·18 특별법, 조선총독부 철거, {{하나회}} 해체), OECD 가입, IMF 발생.',
+          '<strong>김대중(1998~03)</strong>: 헌정 사상 <strong>최초의 평화적 여야 정권 교체</strong>. 대북 {{햇볕 정책}} → 제1차 남북 정상 회담 및 {{6·15 남북 공동 선언}}(2000, 연합제·낮은 단계 연방제 공통성 인정). 국민 기초 생활 보장법, 제주 4·3 특별법, 국가 인권 위원회 설치.',
+          '<strong>노무현(03~08) ~ 문재인(17~22)</strong>: 노무현({{10·4 남북 정상 선언}}, {{개성공단}} 개방·가동, 제주 4·3 국가 원수 최초 사과) → 이명박(천안함·연평도, 비핵 개방 3000) → 박근혜(개성공단 폐쇄, 국정농단 촛불집회·탄핵) → 문재인(평창 올림픽, {{판문점 선언}} 2018).',
+          '<strong>남북 교역 그래프(프린트 핵심)</strong>: 2004년 무역액 급증 이유 = {{개성공단 가동}} 시작 / 2016년 급락 이유 = {{개성공단 폐쇄}} 및 남북 관계 경색.'
+        ]
+      },
+      {
+        id: 'u11',
+        title: '11. 독도와 동아시아 영토 분쟁',
+        badge: '프린트 독도(3~4p)',
+        important: '독도 연표 순서(512 이사부 → 1454 세종실록지리지 → 1693·96 안용복 → 1877 태정관 지령 → 1900 칙령 41호 석도 → 1905 시마네현 고시 → 1946 SCAPIN 677호 → 1951 샌프란시스코 조약) 완벽 암기!',
+        items: [
+          '<strong>전근대 사료</strong>: 512년 신라 지증왕 때 {{이사부}}가 우산국 복속. 1454년 『{{세종실록}} 「지리지」』에 울릉도(무릉)와 독도(우산)가 서로 멀지 않아 날씨가 맑으면 바라볼 수 있다고 기록.',
+          '<strong>안용복의 활약(1693~96)</strong>: {{독도(울릉도)}}에 불법 어업 온 일본 어선 추격, 일본에 건너가 항의 → 1695년 일본 돗토리번 답변서(울릉도·독도는 일본령 아님 인정) → 1696년 막부의 {{도해 금지령}} 이끌어냄.',
+          '<strong>근대·일제강점기</strong>: 1877년 일본 {{최고}} 행정기구인 {{태정관 지령}}(독도는 일본령 아님). 1900년 {{대한제국 칙령 제41호}}({{고종}} 황제가 울도군 승격 및 관할 구역에 {{석도(독도)}} 포함). 1905년 {{러·일}} 전쟁 중 {{군사적}} 필요에 의해 무주지라 주장하며 {{시마네현 고시 제40호}} 발표(지방 관청 고시라 효력 없음).',
+          '<strong>광복 이후 전후 처리</strong>: 1946년 연합국 최고사령관 각서 {{SCAPIN 제677호}}({{카이로·포츠담}} 선언 집행을 위해 일본 통치에서 독도 제외). 1951년 {{샌프란시스코 강화조약}}(미국이 일본을 {{반공}} 기지로 삼기 위해 졸속 처리하며 독도 명시 누락).',
+          '<strong>동아시아 영토 분쟁</strong>: {{쿠릴 열도(북방 영토)}}(러시아 vs 일본), {{센카쿠 열도(댜오위다오)}}(일본 vs 중국), {{남중국해}}(시사·난사 군도: 중국 vs 베트남·필리핀 등).'
+        ]
+      }
+    ];
+
+    // ==================== 2. 개헌 1~9차 데이터 ====================
+    const CONSTITUTION_DATA = [
+      { round: '제헌 (1948.7)', name: '제헌 헌법', detail: '대통령 <strong>간선제</strong>(국회 선출), 임기 4년·1차 중임 가능, 임시정부 법통 계승, 제86조 농지 분배' },
+      { round: '1차 (1952.7)', name: '발췌 개헌 (이승만)', detail: '대통령 <strong>직선제</strong>로 변경, 양원제(미실시), 부산 계엄령·기립 표결 통과' },
+      { round: '2차 (1954.11)', name: '사사오입 개헌 (이승만)', detail: '<strong>초대 대통령에 한해 중임 제한 철폐</strong>(종신 집권), 135표를 반올림해 통과 번복' },
+      { round: '3차 (1960.6)', name: '내각 책임제 (허정 과도)', detail: '<strong>내각 책임제</strong>(국무총리 실권) + <strong>양원제</strong>(민의원·참의원), 대통령 간선(상징적)' },
+      { round: '4차 (1960.11)', name: '부칙 개헌 (장면 내각)', detail: '3·15 부정선거 관련자 및 부정 축재자 처벌을 위한 <strong>소급 입법 근거</strong> 마련' },
+      { round: '5차 (1962.12)', name: '3공화국 헌법 (박정희)', detail: '대통령 중심제 부활, <strong>직선제</strong>(임기 4년·<strong>1차 중임 가능</strong>), 단원제 국회 부활' },
+      { round: '6차 (1969.10)', name: '3선 개헌 (박정희)', detail: '대통령의 <strong>3선(3기) 연임 허용</strong>' },
+      { round: '7차 (1972.10)', name: '유신 헌법 (4공화국)', detail: '<strong>통일주체국민회의 간선제</strong>, 임기 <strong>6년·중임 제한 없음</strong>, 긴급조치권, 국회 해산권, 의원 1/3 임명' },
+      { round: '8차 (1980.10)', name: '5공화국 (전두환)', detail: '<strong>대통령 선거인단 간선제</strong>, 임기 <strong>7년·단임제</strong>' },
+      { round: '9차 (1987.10)', name: '현행 헌법 (6공화국)', detail: '6월 민주항쟁 결과 여야 합의로 대통령 <strong>직선제</strong> 부활, 임기 <strong>5년·단임제</strong>' }
+    ];
+
+    // ==================== 3. 실전 문제 은행 (32문항: 프린트 기출 + 핵심 예상) ====================
+    const QUESTIONS_DATA = [
+      // --- 프린트 수록 기출문제 (p.11, p.16, p.19, p.20) ---
+      {
+        id: 'q1', unit: 'u1', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.19 기출] 다음 자료의 총선거로 구성된 국회에 대한 설명으로 옳은 것은?',
+        passage: '자료는 우리나라 최초의 총선거를 실시하기 위하여 제정된 선거법의 일부로, 유엔 한국 임시 위원단의 감시 아래 실시한 총선거 결과 임기 2년의 국회의원이 선출되었다. (제1조: 만 21세 국민 선거권, 제47조: 임기 2년)',
+        options: ['수신사를 파견하였다.', '헌의 6조를 채택하였다.', '제헌 헌법을 제정하였다.', '홍범 14조를 반포하였다.', '구미 위원부를 설치하였다.'],
+        answer: 2,
+        explanation: '1948년 5·10 총선거로 구성된 제헌 국회는 1948년 7월 17일 대한민국 최초의 헌법인 제헌 헌법을 제정·공포하였습니다.'
+      },
+      {
+        id: 'q2', unit: 'u1', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.19 기출] (가) 시기와 (나) 시기 사이에 있었던 사실로 옳은 것은?',
+        passage: '(가) 조선 건국 준비 위원회를 조직한 여운형이 5천여 군중이 지켜보는 가운데 단상에 올랐다. (1945.8)\n(나) 미·소 공동 위원회 소련 측 대표인 스티코프 중장 일행을 태운 특별 열차가 도착하여 제1차 회의가 이틀 앞으로 다가왔다. (1946.3)',
+        options: ['일본이 운요호 사건을 일으켰다.', '영국이 거문도를 불법 점령하였다.', '양헌수 부대가 프랑스군을 물리쳤다.', '모스크바 3국 외상 회의가 개최되었다.', '안중근이 이토 히로부미를 처단하였다.'],
+        answer: 3,
+        explanation: '1945년 8월 건준 결성과 1946년 3월 제1차 미·소 공동 위원회 사이인 1945년 12월에 모스크바 3국 외상 회의가 개최되었습니다.'
+      },
+      {
+        id: 'q3', unit: 'u1', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.11 기출] 다음 조사 보고서를 작성한 위원회에 대한 설명으로 옳은 것은?',
+        passage: '조사 보고서 (1949년 1월) / 피의자: OOO / 피의자는 반민족 행위의 죄가 현저하므로 반민족 행위 처벌법에 의거하여 조사서를 작성 보고함.',
+        options: ['삼청 교육대를 운영하였다.', '제헌 국회에 의해 구성되었다.', '정우회 선언을 계기로 결성되었다.', '민립 대학 설립 운동을 추진하였다.', '조선 인민 공화국 수립을 선포하였다.'],
+        answer: 1,
+        explanation: '1948년 제헌 국회는 친일파 청산을 위해 반민족 행위 처벌법을 제정하고 반민족행위특별조사위원회(반민특위)를 구성하였습니다.'
+      },
+      {
+        id: 'q4', unit: 'u1', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.19 기출] (가) 국회에 대한 설명으로 옳은 것은?',
+        passage: '자료는 5·10 총선거를 통해 구성된 (가)이/가 만든 헌법의 일부 조항입니다. "제86조 농지는 농민에게 분배하며 그 분배의 방법, 소유의 한도, 소유권의 내용과 한계는 법률로써 정한다."',
+        options: ['영정법을 실시하였다.', '통리기무아문을 설치하였다.', '좌우 합작 7원칙을 발표하였다.', '연통제와 교통국을 조직하였다.', '반민족 행위 처벌법을 제정하였다.'],
+        answer: 4,
+        explanation: '5·10 총선거로 구성된 (가)는 제헌 국회이며, 제헌 국회는 농지개혁법과 반민족 행위 처벌법을 제정하였습니다.'
+      },
+      {
+        id: 'q5', unit: 'u2', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.19 기출] 밑줄 친 "이 전쟁"의 전개 과정에서 있었던 사실로 옳은 것은?',
+        passage: '38도선을 돌파한 우리 국군은 원산과 평양을 점령하였다. 그러나 압록강 변의 초산에 다다른 최전방 부대로부터 중국군이 압록강을 건너 이 전쟁에 개입했다는 급보를 받았다.',
+        options: ['비변사가 설치되었다.', '자유시 참변이 일어났다.', '13도 창의군이 결성되었다.', '인천 상륙 작전이 전개되었다.', '미·소 공동 위원회가 개최되었다.'],
+        answer: 3,
+        explanation: '6·25 전쟁 전개 과정에서 유엔군과 국군은 인천 상륙 작전(1950.9)을 통해 전세를 역전하고 압록강까지 북진했으며, 이후 중국군이 개입해 1·4 후퇴가 일어났습니다.'
+      },
+      {
+        id: 'q6', unit: 'u4', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.11 기출] (가) 민주화 운동의 결과로 가장 적절한 것은?',
+        passage: '4월 25일 오후 대학 교수들은 "학생의 피에 보답하라."라고 적힌 플래카드를 앞세우고 거리로 나섰다. 시국 선언문을 통해 (가)의 배경이 된 3·15 부정 선거에 주목하고 정·부통령 선거의 재실시를 요구하였다.',
+        options: ['유상 매입, 유상 분배의 농지 개혁법이 제정되었다.', '내각 책임제를 골자로 한 개헌이 이루어졌다.', '모스크바 3국 외상 회의가 개최되었다.', '3·1 민주 구국 선언이 발표되었다.', '조선 형평사가 조직되었다.'],
+        answer: 1,
+        explanation: '(가)는 4·19 혁명입니다. 4·19 혁명으로 이승만 대통령이 하야(4.26)한 뒤, 3차 개헌을 통해 양원제와 내각 책임제가 채택되고 장면 내각이 출범했습니다.'
+      },
+      {
+        id: 'q7', unit: 'u5', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.11 기출] 밑줄 친 "정부"에 대한 설명으로 옳은 것은?',
+        passage: '[대한뉴스] 가조인 후 악수하는 한·일 양국 대표 / 한일 기본 조약 등을 가조인함. 야당은 대일 굴욕 외교 반대 투쟁 위원회를 결성하고 비준을 반대함.',
+        options: ['3선 개헌을 단행하였다.', '헌병 경찰제를 시행하였다.', '삼청 교육대를 운영하였다.', '구미 위원부를 설치하였다.', '개성 공단 건설을 추진하였다.'],
+        answer: 0,
+        explanation: '한일 기본 조약 체결(1965)을 추진한 정부는 박정희 정부입니다. 박정희 정부는 1969년 6차 개헌(3선 개헌)을 단행하여 장기 집권을 도모했습니다.'
+      },
+      {
+        id: 'q8', unit: 'u5', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.11 기출] 밑줄 친 "공포"가 이루어진 시기를 연표에서 옳게 고른 것은?',
+        passage: '헌법 개정 공포(1969): 제69조 제3항 "대통령은 1차에 한하여 중임할 수 있다."를 "대통령의 계속 재임은 3기에 한한다."로 한다.\n연표: 8·15 광복 ─(가)─ 5·10 총선 ─(나)─ 5·16 정변 ─(다)─ 유신 헌법 공포 ─(라)─ YH 무역 사건 ─(마)─ 6월 항쟁',
+        options: ['(가)', '(나)', '(다)', '(라)', '(마)'],
+        answer: 2,
+        explanation: '3선 개헌(6차 개헌)은 1969년 10월에 공포되었으므로, 5·16 군사 정변(1961)과 유신 헌법 공포(1972) 사이인 (다) 시기에 해당합니다.'
+      },
+      {
+        id: 'q9', unit: 'u5', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.11·20 기출] 밑줄 친 "긴급 조치"가 발표된 시기를 연표에서 옳게 고른 것은?',
+        passage: '오늘 대법원은 유신 헌법을 근거로 발령된 긴급 조치 1호가 위헌이라고 판결하였습니다.\n연표: 8·15 광복 ─(가)─ 발췌 개헌 ─(나)─ 5·16 정변 ─(다)─ 3선 개헌 ─(라)─ 4·13 호헌 조치 ─(마)─ 6·15 선언',
+        options: ['(가)', '(나)', '(다)', '(라)', '(마)'],
+        answer: 3,
+        explanation: '유신 헌법(1972)에 근거한 긴급 조치 1호는 1974년에 발령되었으므로, 3선 개헌(1969) 이후이자 4·13 호헌 조치(1987) 이전인 (라) 시기에 해당합니다.'
+      },
+      {
+        id: 'q10', unit: 'u6', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.16 기출] (가) 정부 시기에 있었던 사실로 옳은 것은?',
+        passage: '(가) 정부 시기에는 경제 개발 5개년 계획 실시, 베트남 파병 특수, 수출 100억 달러를 달성하였다. 하지만 전태일 분신 사건과 도농 간 소득 격차 문제가 나타났다.',
+        options: ['지계가 발급되었다.', '제헌 헌법이 제정되었다.', '새마을 운동이 시작되었다.', '금융 실명제가 전면 실시되었다.', '동양 척식 주식회사가 설립되었다.'],
+        answer: 2,
+        explanation: '(가)는 박정희 정부입니다. 박정희 정부는 1970년대 도농 격차 해소와 농촌 근대화를 내세우며 새마을 운동을 전개하였습니다.'
+      },
+      {
+        id: 'q11', unit: 'u7', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.16 기출] 다음 자료를 활용한 탐구 활동으로 가장 적절한 것은?',
+        passage: '지금 광주에서 일어나고 있는 모든 참상은 여러분들이 상상조차 할 수 없는 사실입니다. 지난 18일 이후 공수 특전단들이 선량한 시민들과 지성인들을 상대로 무자비한 진압을 하고 있습니다. - OO 대학교 교수 일동 -',
+        options: ['임오군란의 영향을 살펴본다.', '물산 장려 운동의 배경을 알아본다.', '모스크바 3국 외상 회의의 결과를 분석한다.', '신군부에 저항한 민주화 운동의 사례를 조사한다.', '경제 협력 개발 기구(OECD)에 가입한 이유를 파악한다.'],
+        answer: 3,
+        explanation: '자료는 1980년 5·18 민주화 운동 당시 공수 특전단의 무자비한 진압을 규탄하는 내용으로, 신군부에 저항한 민주화 운동에 해당합니다.'
+      },
+      {
+        id: 'q12', unit: 'u8', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.20 기출] 다음 자료에 나타난 민주화 운동의 결과로 옳은 것은?',
+        passage: '행동하는 국민 속에 박종철은 부활한다! 4·13 호헌 조치는 우리 국민들의 민주화 열망의 죽음이었습니다. 민주 헌법 쟁취를 위해, 이 땅의 민주화를 위해 함께 행동합시다.',
+        options: ['군국기무처가 설치되었다.', '치안 유지법이 공포되었다.', '내각 책임제 정부가 출범하였다.', '대통령 직선제 개헌이 이루어졌다.', '통일 주체 국민 회의가 구성되었다.'],
+        answer: 3,
+        explanation: '박종철 고문치사 사건과 4·13 호헌 조치에 맞선 1987년 6월 민주 항쟁의 결과, 6·29 민주화 선언을 거쳐 대통령 직선제(5년 단임) 9차 개헌이 이루어졌습니다.'
+      },
+      {
+        id: 'q13', unit: 'u8', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.16 기출] 다음 뉴스가 보도된 시기를 연표에서 옳게 고른 것은?',
+        passage: '지난달 9일 6·10 국민 대회를 하루 앞두고 벌어진 시위에서 부상을 입고 치료를 받던 OO대 학생 이한열 군이 오늘 새벽 사망하였습니다. (1987.7.5)\n연표: 발췌 개헌 ─(가)─ 4·19 혁명 ─(나)─ 3선 개헌 ─(다)─ 5·18 운동 ─(라)─ 4·13 호헌 조치 ─(마)─ 민주자유당 창당',
+        options: ['(가)', '(나)', '(다)', '(라)', '(마)'],
+        answer: 4,
+        explanation: '이한열 열사는 1987년 6월 9일 피격 후 7월 5일 사망했습니다. 이는 4·13 호헌 조치 발표(1987.4) 이후이자 민주자유당 창당(3당 합당, 1990) 이전인 (마) 시기입니다.'
+      },
+      {
+        id: 'q14', unit: 'u10', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.20 기출] 다음 연설이 행해진 정부의 경제 정책으로 가장 적절한 것은?',
+        passage: '정경 유착을 제도적으로 막을 수 있도록 금융 실명제를 단행했습니다. 국민 소득 1만 달러, 수출 1천억 달러 시대를 열었습니다. 본격적인 지방 자치제의 시대를 열었습니다.',
+        options: ['지계아문에서 지계를 발급하였다.', '경부 고속 국도(도로)를 개통하였다.', '조청 상민 수륙 무역 장정을 체결하였다.', '경제 협력 개발 기구(OECD)에 가입하였다.', '유상 매입, 유상 분배의 농지 개혁법을 제정하였다.'],
+        answer: 3,
+        explanation: '금융 실명제 실시, 지방 자치제 전면 실시, 국민 소득 1만 달러 달성은 김영삼 정부(1993~98)의 업적이며, 김영삼 정부는 1996년 OECD에 가입하였습니다.'
+      },
+      {
+        id: 'q15', unit: 'u9', type: 'mcq', isPastExam: true,
+        question: '[프린트 p.20 기출] (가) 정부 시기에 볼 수 있는 모습으로 가장 적절한 것은?',
+        passage: '이 공익 광고는 외환 위기 속에서 출범한 (가) 시기에 제작되었다. 이후 (가)은/는 국제 통화 기금(IMF)의 지원금을 조기에 상환하며 외환 위기를 극복해 나갔다.',
+        options: ['금 모으기 운동에 참여하는 시민', '화복으로 이동하는 조선 의용대 대원', '사사오입 개헌에 반대하는 국회 의원', '농지 개혁법에 따라 농지를 분배받는 농민', '백동화를 일본 제일은행권으로 교환하는 상인'],
+        answer: 0,
+        explanation: 'IMF 외환 위기 속에서 출범해 지원금을 조기 상환(2001)한 (가)는 김대중 정부이며, 국민들의 자발적인 금 모으기 운동이 전개되었습니다.'
+      },
+
+      // --- 핵심 단원별 객관식 & 빈칸 단답형 예상 문제 ---
+      {
+        id: 'q16', unit: 'u1', type: 'short', isPastExam: false,
+        question: '이승만 정부가 1949년 6월 실시한 농지 개혁의 원칙은 "유상 매입, 유상 분배"이며, 한 가구당 소유 상한을 몇 정보로 제한했나요? (예: 3정보)',
+        options: [],
+        answer: '3정보',
+        acceptedAnswers: ['3정보', '3', '삼정보'],
+        explanation: '농지개혁법(1949.6)은 한 가구당 3정보를 초과하는 농지를 유상 매입해 유상 분배함으로써 경자유전의 원칙을 실현하려 했습니다.'
+      },
+      {
+        id: 'q17', unit: 'u1', type: 'short', isPastExam: false,
+        question: '반민특위의 친일파 청산 활동을 주도하던 국회의원들이 공산당과 내통했다는 간첩 혐의로 체포되어 반민특위가 좌절되는 계기가 된 사건은?',
+        options: [],
+        answer: '국회 프락치 사건',
+        acceptedAnswers: ['국회 프락치 사건', '프락치 사건', '프락치사건', '국회프락치사건'],
+        explanation: '국회 프락치 사건(1949.5)으로 반민특위 핵심 소장파 의원들이 체포되고 반민법 공소시효가 단축되면서 반민특위는 사실상 해체되었습니다.'
+      },
+      {
+        id: 'q18', unit: 'u2', type: 'short', isPastExam: false,
+        question: '1950년 1월 미국의 극동 방위선에서 한국과 타이완을 제외하여 북한의 남침 오판에 영향을 준 미국의 선언은?',
+        options: [],
+        answer: '애치슨 선언',
+        acceptedAnswers: ['애치슨 선언', '애치슨 라인', '애치슨선언', '애치슨라인', '애치슨'],
+        explanation: '미 국무장관 애치슨이 발표한 애치슨 선언(애치슨 라인)은 한국과 대만을 미국의 태평양 방위선에서 배제하였습니다.'
+      },
+      {
+        id: 'q19', unit: 'u3', type: 'mcq', isPastExam: false,
+        question: '이승만 정부의 개헌 및 장기 집권 과정에 대한 설명으로 옳은 것은?',
+        options: [
+          '발췌 개헌(1952)을 통해 대통령 선출 방식을 간선제로 바꾸었다.',
+          '사사오입 개헌(1954)으로 모든 대통령의 중임 제한이 완전히 폐지되었다.',
+          '1956년 제3대 대선에서 이승만은 낙선하고 조봉암이 당선되었다.',
+          '조봉암은 평화 통일론을 주장하다가 진보당 사건으로 사형을 선고받았다.',
+          '1950년대 후반 미국의 무상 원조가 대폭 확대되어 경제 호황을 누렸다.'
+        ],
+        answer: 3,
+        explanation: '① 발췌 개헌은 직선제 개헌, ② 사사오입은 "초대 대통령에 한해" 중임 제한 철폐, ③ 1956년 대선에서는 이승만 당선(조봉암 선전, 부통령 장면 당선), ⑤ 1950년대 후반에는 무상 원조가 줄어들고 유상 차관으로 전환되어 경제 위기를 겪었습니다.'
+      },
+      {
+        id: 'q20', unit: 'u3', type: 'short', isPastExam: false,
+        question: '6·25 전쟁 이후 남한이 미국의 원조 물자를 가공하여 발달시킨 밀가루(제분), 설탕(제당), 면직물(면방직) 산업을 통틀어 무엇이라 부르나요?',
+        options: [],
+        answer: '삼백 산업',
+        acceptedAnswers: ['삼백 산업', '삼백산업', '삼백'],
+        explanation: '세 가지 흰색 원료(밀가루, 설탕, 면화)를 가공하는 소비재 산업이라 하여 삼백(三白) 산업이라 부릅니다.'
+      },
+      {
+        id: 'q21', unit: 'u4', type: 'mcq', isPastExam: false,
+        question: '장면 내각(1960~1961) 시기의 모습으로 옳지 않은 것은?',
+        options: [
+          '양원제 국회(민의원·참의원)가 운영되었다.',
+          '내각 책임제(의원 내각제)를 바탕으로 국무총리가 실권을 가졌다.',
+          '부정선거 처벌을 위한 소급 입법 근거인 4차 개헌이 이루어졌다.',
+          '5·16 군사 정변 직후 경제 개발 5개년 계획을 실제로 완수하였다.',
+          '민간에서 평화 통일 운동과 학원 민주화 운동 등이 활발히 일어났다.'
+        ],
+        answer: 3,
+        explanation: '장면 내각은 경제 개발 5개년 계획안을 수립·발표하였으나, 5·16 군사 정변으로 붕괴하면서 실제 실행·완수하지는 못했습니다.'
+      },
+      {
+        id: 'q22', unit: 'u5', type: 'mcq', isPastExam: false,
+        question: '대한민국 헌법 개정(개헌)에 대한 설명으로 옳은 것은?',
+        options: [
+          '제헌 헌법은 대통령 직선제, 임기 4년을 채택하였다.',
+          '5차 개헌(1962)은 대통령 중심제와 단임제를 규정하였다.',
+          '6차 개헌(1969)은 대통령의 3선 연임을 허용하였다.',
+          '7차 개헌(1972)은 대통령 선거인단에 의한 7년 단임제를 규정하였다.',
+          '8차 개헌(1980)은 여야 합의로 5년 단임 직선제를 확립하였다.'
+        ],
+        answer: 2,
+        explanation: '제헌은 간선제, 5차(1962)는 직선제·4년 1차 중임제, 6차(1969)는 3선 개헌, 7차(유신)는 통일주체국민회의 간선·6년 중임 제한 없음, 8차(1980)는 선거인단 간선·7년 단임, 9차(1987)가 5년 단임 직선제입니다.'
+      },
+      {
+        id: 'q23', unit: 'u5', type: 'short', isPastExam: false,
+        question: '박정희 정부가 베트남 파병의 대가로 미국으로부터 국군 현대화와 경제 발전을 위한 차관 제공을 약속받은 1966년의 문서는?',
+        options: [],
+        answer: '브라운 각서',
+        acceptedAnswers: ['브라운 각서', '브라운각서'],
+        explanation: '1966년 체결된 브라운 각서는 한국의 베트남 추가 파병 조건으로 미국이 군사·경제 원조를 약속한 문서입니다.'
+      },
+      {
+        id: 'q24', unit: 'u6', type: 'short', isPastExam: false,
+        question: '1972년 박정희 정부가 기업들의 사채(빚)를 동결하고 상환을 유예해 준 긴급 명령을 무엇이라 하나요?',
+        options: [],
+        answer: '8·3 조치',
+        acceptedAnswers: ['8·3 조치', '8.3 조치', '83조치', '8·3조치', '8.3조치', '경제의 안정과 성장에 관한 긴급 명령'],
+        explanation: '1972년 8·3 조치(경제의 안정과 성장에 관한 긴급 명령)는 기업들의 과도한 사채 부담을 덜어주기 위해 단행되었습니다.'
+      },
+      {
+        id: 'q25', unit: 'u6', type: 'mcq', isPastExam: false,
+        question: '1970년대 경제 성장의 그늘(문제점)에 해당하는 사례로 적절하지 않은 것은?',
+        options: [
+          '전태일 분신 사건(1970)',
+          '광주 대단지 사건(1971)',
+          '함평 고구마 사건(1970년대)',
+          '정경 유착을 통한 재벌 형성',
+          '우루과이 라운드 타결에 따른 농산물 개방'
+        ],
+        answer: 4,
+        explanation: '우루과이 라운드는 1993년(김영삼 정부 시기)에 타결된 다자간 무역 협상입니다.'
+      },
+      {
+        id: 'q26', unit: 'u7', type: 'short', isPastExam: false,
+        question: '1979년 12·12 군사 반란을 주도한 전두환·노태우 중심의 군부 내 사조직 이름은?',
+        options: [],
+        answer: '하나회',
+        acceptedAnswers: ['하나회'],
+        explanation: '전두환·노태우 등이 중심이 된 군대 내 사조직 "하나회"가 12·12 쿠데타를 주도했고, 이후 김영삼 정부 시기 역사 바로 세우기로 해체되었습니다.'
+      },
+      {
+        id: 'q27', unit: 'u8', type: 'mcq', isPastExam: false,
+        question: '전두환 정권 시기의 정책 및 사건에 대한 설명으로 옳지 않은 것은?',
+        options: [
+          '국가보위비상대책위원회(국보위)를 설치해 권력을 장악하였다.',
+          '8차 개헌을 통해 대통령 임기 7년 단임·간선제를 도입하였다.',
+          '보도지침을 통해 언론을 통제하고 삼청교육대를 운영하였다.',
+          '야간 통행금지 해제, 교복 자율화, 프로야구 출범 등 유화 정책을 폈다.',
+          '부산 미 문화원 방화 사건을 계기로 6·29 민주화 선언을 발표하였다.'
+        ],
+        answer: 4,
+        explanation: '부산 미 문화원 방화 사건은 1982년에 발생했고, 6·29 민주화 선언은 1987년 6월 민주 항쟁의 결과로 발표되었습니다.'
+      },
+      {
+        id: 'q28', unit: 'u9', type: 'short', isPastExam: false,
+        question: '1980년대 후반 한국 경제가 고도성장을 이룬 배경이 된 3가지 유리한 국제 경제 조건(저달러, 저유가, 저금리)을 묶어 부르는 말은?',
+        options: [],
+        answer: '3저 호황',
+        acceptedAnswers: ['3저 호황', '3저호황', '3저 현상', '3저'],
+        explanation: '1986~1988년 저달러·저유가·저금리의 3저 호황을 바탕으로 자동차·반도체 등 기술 집약 산업이 급성장했습니다.'
+      },
+      {
+        id: 'q29', unit: 'u10', type: 'mcq', isPastExam: false,
+        question: '역대 정부와 남북 관계 주요 합의를 바르게 연결한 것은?',
+        options: [
+          '박정희 정부 — 남북 기본 합의서(1991)',
+          '노태우 정부 — 6·15 남북 공동 선언(2000)',
+          '김영삼 정부 — 7·4 남북 공동 성명(1972)',
+          '김대중 정부 — 햇볕 정책 및 1차 남북 정상 회담',
+          '노무현 정부 — 판문점 선언(2018)'
+        ],
+        answer: 3,
+        explanation: '7·4 성명(박정희, 1972) → 남북 기본 합의서(노태우, 1991) → 6·15 공동 선언(김대중, 2000) → 10·4 선언(노무현, 2007) → 판문점 선언(문재인, 2018) 순입니다.'
+      },
+      {
+        id: 'q30', unit: 'u10', type: 'short', isPastExam: false,
+        question: '프린트 10단원 남북 무역액 그래프에서 2004년부터 무역액이 급증한 직접적인 원인은 무엇의 가동(개방) 때문인가요?',
+        options: [],
+        answer: '개성공단',
+        acceptedAnswers: ['개성공단', '개성 공단', '개성공업지구'],
+        explanation: '2004년 개성공단 가동이 시작되면서 남북한 간 무역액이 급증했고, 2016년 박근혜 정부의 개성공단 폐쇄 조치로 급락했습니다.'
+      },
+      {
+        id: 'q31', unit: 'u11', type: 'mcq', isPastExam: false,
+        question: '독도 관련 역사적 사실이 시대순으로 바르게 나열된 것은?',
+        options: [
+          '이사부의 우산국 복속 → 세종실록 지리지 → 안용복의 활동 → 대한제국 칙령 제41호 → 시마네현 고시',
+          '이사부의 우산국 복속 → 안용복의 활동 → 세종실록 지리지 → 시마네현 고시 → 태정관 지령',
+          '세종실록 지리지 → 이사부의 우산국 복속 → 태정관 지령 → 대한제국 칙령 제41호 → SCAPIN 제677호',
+          '안용복의 활동 → 태정관 지령 → 시마네현 고시 → 대한제국 칙령 제41호 → 샌프란시스코 강화조약',
+          '대한제국 칙령 제41호 → 태정관 지령 → 시마네현 고시 → SCAPIN 제677호 → 샌프란시스코 강화조약'
+        ],
+        answer: 0,
+        explanation: '512년 이사부 → 1454년 세종실록지리지 → 1693·1696년 안용복 → 1877년 태정관 지령 → 1900년 대한제국 칙령 제41호(석도) → 1905년 시마네현 고시 제40호 → 1946년 SCAPIN 제677호 → 1951년 샌프란시스코 강화조약 순입니다.'
+      },
+      {
+        id: 'q32', unit: 'u11', type: 'short', isPastExam: false,
+        question: '1900년 고종 황제가 울릉도를 군(울도군)으로 승격시키면서 관할 구역에 독도를 어떤 명칭으로 포함시켰나요?',
+        options: [],
+        answer: '석도',
+        acceptedAnswers: ['석도'],
+        explanation: '대한제국 칙령 제41호(1900)는 울도군 관할 구역으로 울릉전도와 죽도, 그리고 "석도(독도)"를 명시하였습니다.'
+      }
+    ];
+
+    // ==================== 4. 상태 관리 ====================
+    const STORAGE_KEY = 'kr_history_exam_2026_v1';
+    let state = {
+      activeTab: 'summary',
+      summaryUnit: 'all',
+      quizUnit: 'all',
+      quizType: 'all',
+      filteredQuestions: [...QUESTIONS_DATA],
+      currentIdx: 0,
+      answers: {}, // { qId: { userAns, isCorrect } }
+      wrongIds: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.answers = parsed.answers || {};
+            state.wrongIds = Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [];
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          wrongIds: state.wrongIds
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2200);
+    }
+
+    // ==================== 5. 헤더 통계 & 탭 전환 ====================
+    function updateStats() {
+      const entries = Object.values(state.answers);
+      const solved = entries.length;
+      const correct = entries.filter(a => a.isCorrect).length;
+      const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+
+      document.getElementById('stat-solved').textContent = solved;
+      document.getElementById('stat-accuracy').textContent = acc + '%';
+      document.getElementById('stat-wrong').textContent = state.wrongIds.length;
+      document.getElementById('quiz-total-badge').textContent = QUESTIONS_DATA.length;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['summary', 'quiz', 'review'].forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn = document.getElementById('tab-btn-' + t);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('border-indigo-600', 'text-indigo-600', 'font-bold');
+          btn.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('border-indigo-600', 'text-indigo-600', 'font-bold');
+          btn.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
+        }
+      });
+      if (tabName === 'review') renderReviewTab();
+    }
+
+    // ==================== 6. TAB 1: 총정리 렌더링 ====================
+    function initUnitSelects() {
+      const sSelect = document.getElementById('summary-unit-filter');
+      const qSelect = document.getElementById('quiz-unit-filter');
+      UNITS_DATA.forEach(u => {
+        const opt1 = document.createElement('option');
+        opt1.value = u.id;
+        opt1.textContent = u.title;
+        sSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = u.id;
+        opt2.textContent = u.title;
+        qSelect.appendChild(opt2);
+      });
+    }
+
+    function parseBlanks(htmlStr) {
+      return htmlStr.replace(/\{\{([^}]+)\}\}/g, (_, ans) => {
+        return `<button type="button" class="blank-btn blank-hidden" data-ans="${ans}" title="클릭해서 정답 확인">${ans}</button>`;
+      });
+    }
+
+    function renderSummary() {
+      const container = document.getElementById('summary-cards-container');
+      const list = state.summaryUnit === 'all'
+        ? UNITS_DATA
+        : UNITS_DATA.filter(u => u.id === state.summaryUnit);
+
+      container.innerHTML = list.map(u => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${u.title}</h2>
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700">${u.badge}</span>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-amber-900">
+            <span class="font-extrabold">⭐ 시험 핵심 포인트:</span> ${u.important}
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 list-disc pl-5">
+            ${u.items.map(item => `<li>${parseBlanks(item)}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+
+      container.querySelectorAll('.blank-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('blank-hidden');
+          btn.classList.toggle('blank-revealed');
+        });
+      });
+    }
+
+    // ==================== 7. TAB 2: 퀴즈 렌더링 & 채점 ====================
+    function applyQuizFilters(shouldShuffle = false) {
+      let list = QUESTIONS_DATA.filter(q => {
+        if (state.quizUnit !== 'all' && q.unit !== state.quizUnit) return false;
+        if (state.quizType === 'past' && !q.isPastExam) return false;
+        if (state.quizType === 'mcq' && q.type !== 'mcq') return false;
+        if (state.quizType === 'short' && q.type !== 'short') return false;
+        return true;
+      });
+      if (shouldShuffle) {
+        list = [...list].sort(() => Math.random() - 0.5);
+      }
+      state.filteredQuestions = list;
+      state.currentIdx = 0;
+      renderQuiz();
+    }
+
+    function normalizeStr(s) {
+      return String(s || '').replace(/[\s·.\-()]/g, '').toLowerCase();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-card-container');
+      const minimap = document.getElementById('quiz-minimap');
+      const total = state.filteredQuestions.length;
+
+      if (total === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-500 font-semibold">해당 조건에 맞는 문제가 없습니다. 필터를 변경해 보세요!</div>`;
+        minimap.innerHTML = '';
+        document.getElementById('quiz-progress-text').textContent = '0 / 0';
+        document.getElementById('quiz-progress-bar').style.width = '0%';
+        return;
+      }
+
+      const q = state.filteredQuestions[state.currentIdx];
+      const unitObj = UNITS_DATA.find(u => u.id === q.unit);
+      const record = state.answers[q.id];
+
+      // 진행바 업데이트
+      const solvedInFilter = state.filteredQuestions.filter(item => state.answers[item.id]).length;
+      const pct = Math.round((solvedInFilter / total) * 100);
+      document.getElementById('quiz-progress-bar').style.width = pct + '%';
+      document.getElementById('quiz-progress-text').textContent = `${state.currentIdx + 1} / ${total} (완료 ${solvedInFilter})`;
+
+      // 문제 카드 본문
+      let html = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">${unitObj ? unitObj.title.split('.')[0] + '단원' : ''}</span>
+            <span class="px-2.5 py-0.5 rounded-md ${q.type === 'mcq' ? 'bg-slate-100 text-slate-700' : 'bg-purple-50 text-purple-700'} text-xs font-bold">
+              ${q.type === 'mcq' ? '객관식' : '빈칸 단답형'}
+            </span>
+            ${q.isPastExam ? '<span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">⭐ 프린트 기출</span>' : ''}
+          </div>
+          <span class="text-xs font-bold text-slate-400">#${state.currentIdx + 1}</span>
+        </div>
+
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3 leading-snug">${q.question}</h3>
+      `;
+
+      if (q.passage) {
+        html += `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed mb-4">${q.passage}</div>`;
+      }
+
+      if (q.type === 'mcq') {
+        html += `<div class="space-y-2 mb-5">`;
+        q.options.forEach((opt, idx) => {
+          let btnCls = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+          if (record) {
+            if (idx === q.answer) {
+              btnCls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-1 ring-emerald-500';
+            } else if (idx === record.userAns && !record.isCorrect) {
+              btnCls = 'border-rose-400 bg-rose-50 text-rose-900 line-through';
+            } else {
+              btnCls = 'border-slate-200 bg-slate-50 text-slate-400';
+            }
+          }
+          html += `
+            <button type="button" data-opt-idx="${idx}" ${record ? 'disabled' : ''}
+              class="mcq-opt-btn w-full text-left px-4 py-3 rounded-xl border text-sm sm:text-[15px] transition flex items-start gap-2.5 ${btnCls}">
+              <span class="font-bold shrink-0">${['①', '②', '③', '④', '⑤'][idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else {
+        html += `
+          <div class="flex flex-col sm:flex-row gap-2 mb-5">
+            <input id="short-answer-input" type="text" placeholder="정답을 입력하세요..."
+              value="${record ? record.userAns : ''}" ${record ? 'disabled' : ''}
+              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btn-submit-short" type="button" ${record ? 'disabled' : ''}
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 disabled:opacity-40 transition">
+              정답 확인
+            </button>
+          </div>
+        `;
+      }
+
+      if (record) {
+        html += `
+          <div class="rounded-xl p-4 mb-5 border ${record.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+            <div class="font-extrabold text-sm mb-1 ${record.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+              ${record.isCorrect ? '✅ 정답입니다!' : `❌ 오답입니다! (정답: ${q.type === 'mcq' ? ['①','②','③','④','⑤'][q.answer] + ' ' + q.options[q.answer] : q.answer})`}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <button id="btn-prev-q" type="button" ${state.currentIdx === 0 ? 'disabled' : ''}
+            class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+            ← 이전 문제
+          </button>
+          <button id="btn-next-q" type="button" ${state.currentIdx >= total - 1 ? 'disabled' : ''}
+            class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 disabled:opacity-40 transition">
+            다음 문제 →
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      // 이벤트 연결
+      if (q.type === 'mcq' && !record) {
+        container.querySelectorAll('.mcq-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.getAttribute('data-opt-idx'));
+            submitAnswer(q, chosen, chosen === q.answer);
+          });
+        });
+      } else if (q.type === 'short' && !record) {
+        const inputEl = document.getElementById('short-answer-input');
+        const submitBtn = document.getElementById('btn-submit-short');
+        const handleShort = () => {
+          const val = inputEl.value.trim();
+          if (!val) {
+            showToast('정답을 입력해 주세요!');
+            return;
+          }
+          const norm = normalizeStr(val);
+          const isOk = (q.acceptedAnswers || [q.answer]).some(a => normalizeStr(a) === norm);
+          submitAnswer(q, val, isOk);
+        };
+        submitBtn.addEventListener('click', handleShort);
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') handleShort();
+        });
+      }
+
+      document.getElementById('btn-prev-q').addEventListener('click', () => {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          renderQuiz();
+        }
+      });
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        if (state.currentIdx < total - 1) {
+          state.currentIdx++;
+          renderQuiz();
+        }
+      });
+
+      // 미니맵 렌더링
+      minimap.innerHTML = state.filteredQuestions.map((item, i) => {
+        const rec = state.answers[item.id];
+        let cls = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+        if (rec) {
+          cls = rec.isCorrect ? 'bg-emerald-100 text-emerald-800 font-bold' : 'bg-rose-100 text-rose-800 font-bold';
+        }
+        if (i === state.currentIdx) {
+          cls += ' ring-2 ring-indigo-600';
+        }
+        return `<button type="button" data-idx="${i}" class="minimap-btn w-8 h-8 rounded-lg text-xs transition ${cls}">${i + 1}</button>`;
+      }).join('');
+
+      minimap.querySelectorAll('.minimap-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIdx = Number(btn.getAttribute('data-idx'));
+          renderQuiz();
+        });
+      });
+    }
+
+    function submitAnswer(q, userAns, isCorrect) {
+      state.answers[q.id] = { userAns, isCorrect };
+      if (!isCorrect) {
+        if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+      } else {
+        state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+      }
+      saveState();
+      updateStats();
+      renderQuiz();
+    }
+
+    // ==================== 8. TAB 3: 오답 노트 & 개헌표 ====================
+    function renderReviewTab() {
+      const wrongContainer = document.getElementById('wrong-list-container');
+      if (state.wrongIds.length === 0) {
+        wrongContainer.innerHTML = `<div class="py-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">아직 저장된 오답이 없습니다! 실전 문제 풀이에서 틀린 문제가 여기에 모입니다.</div>`;
+      } else {
+        wrongContainer.innerHTML = state.wrongIds.map(id => {
+          const q = QUESTIONS_DATA.find(item => item.id === id);
+          if (!q) return '';
+          const ansText = q.type === 'mcq' ? `${['①','②','③','④','⑤'][q.answer]} ${q.options[q.answer]}` : q.answer;
+          return `
+            <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-900">${q.question}</h3>
+                <button type="button" data-remove-wrong="${q.id}" class="remove-wrong-btn shrink-0 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">
+                  ✓ 암기 완료
+                </button>
+              </div>
+              <p class="text-xs font-bold text-emerald-700">정답: ${ansText}</p>
+              <p class="text-xs text-slate-600 leading-relaxed">${q.explanation}</p>
+            </div>
+          `;
+        }).join('');
+
+        wrongContainer.querySelectorAll('.remove-wrong-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-remove-wrong');
+            state.wrongIds = state.wrongIds.filter(id => id !== targetId);
+            saveState();
+            updateStats();
+            renderReviewTab();
+            showToast('오답 노트에서 제거했습니다!');
+          });
+        });
+      }
+
+      const tbody = document.getElementById('constitution-table-body');
+      tbody.innerHTML = CONSTITUTION_DATA.map(c => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-bold text-indigo-700 whitespace-nowrap">${c.round}</td>
+          <td class="p-2.5 font-semibold text-slate-900 whitespace-nowrap">${c.name}</td>
+          <td class="p-2.5 text-slate-700 leading-relaxed">${c.detail}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== 9. 초기화 및 이벤트 바인딩 ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initUnitSelects();
+      updateStats();
+      renderSummary();
+      renderQuiz();
+
+      document.getElementById('tab-btn-summary').addEventListener('click', () => switchTab('summary'));
+      document.getElementById('tab-btn-quiz').addEventListener('click', () => switchTab('quiz'));
+      document.getElementById('tab-btn-review').addEventListener('click', () => switchTab('review'));
+
+      document.getElementById('summary-unit-filter').addEventListener('change', (e) => {
+        state.summaryUnit = e.target.value;
+        renderSummary();
+      });
+
+      document.getElementById('btn-hide-all-blanks').addEventListener('click', () => {
+        document.querySelectorAll('#summary-cards-container .blank-btn').forEach(b => {
+          b.classList.add('blank-hidden');
+          b.classList.remove('blank-revealed');
+        });
+      });
+
+      document.getElementById('btn-show-all-blanks').addEventListener('click', () => {
+        document.querySelectorAll('#summary-cards-container .blank-btn').forEach(b => {
+          b.classList.remove('blank-hidden');
+          b.classList.add('blank-revealed');
+        });
+      });
+
+      document.getElementById('quiz-unit-filter').addEventListener('change', (e) => {
+        state.quizUnit = e.target.value;
+        applyQuizFilters(false);
+      });
+
+      document.getElementById('quiz-type-filter').addEventListener('change', (e) => {
+        state.quizType = e.target.value;
+        applyQuizFilters(false);
+      });
+
+      document.getElementById('btn-shuffle-quiz').addEventListener('click', () => {
+        applyQuizFilters(true);
+        showToast('문제를 무작위로 섞었습니다!');
+      });
+
+      document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+        state.answers = {};
+        state.wrongIds = [];
+        saveState();
+        updateStats();
+        renderQuiz();
+        showToast('풀이 기록을 초기화했습니다.');
+      });
+
+      document.getElementById('btn-clear-wrong').addEventListener('click', () => {
+        state.wrongIds = [];
+        saveState();
+        updateStats();
+        renderReviewTab();
+        showToast('오답 노트를 비웠습니다.');
+      });
+    });
+  </script>
+</body>
+</html>
