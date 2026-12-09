@@ -162,6 +162,7 @@
     </div>
 
     <!-- 애국가 1~4절 & 브금/독도 배경 컨트롤 바 -->
+    <video id="anthem-media" src="https://encrypted-vtbn0.gstatic.com/video?q=tbn:ANd9GcQYVmixUmrbbG5QPE4alJ_oUbiis0ZBF1KSpQ" loop playsinline preload="none" class="hidden"></video>
     <div class="bg-slate-50/90 border-t border-slate-100">
       <div class="max-w-6xl mx-auto px-4 py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
@@ -2931,87 +2932,36 @@
         });
       });
 
-      const NOTE_FREQ = {
-        D4: 293.66, E4: 329.63, 'F#4': 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, R: 0
-      };
-      const ANTHEM_NOTES = [
-        ['D4', 1],
-        ['G4', 1.5], ['F#4', 0.5], ['G4', 1], ['A4', 1],
-        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 1],
-        ['D4', 1], ['G4', 1], ['B4', 1], ['A4', 1],
-        ['A4', 2], ['R', 1], ['D4', 1],
-        ['G4', 1.5], ['F#4', 0.5], ['G4', 1], ['A4', 1],
-        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 1],
-        ['D4', 1], ['G4', 1], ['F#4', 1], ['G4', 1],
-        ['G4', 3], ['R', 1],
-        ['D5', 1.5], ['B4', 0.5], ['G4', 1], ['A4', 1],
-        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 1],
-        ['D4', 1], ['G4', 1], ['B4', 1], ['A4', 1],
-        ['A4', 2], ['D4', 1], ['D5', 1],
-        ['B4', 1.5], ['A4', 0.5], ['G4', 1], ['B4', 1],
-        ['D5', 1.5], ['C5', 0.5], ['B4', 1], ['A4', 1],
-        ['G4', 3], ['R', 1]
-      ];
-      let audioCtx = null;
-      let bgmPlaying = false;
-      let bgmTimer = null;
-      let bgmNoteIdx = 0;
-
-      const playTone = (freq, durSec) => {
-        if (!audioCtx || !freq) return;
-        const now = audioCtx.currentTime;
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc1.type = 'sine';
-        osc2.type = 'triangle';
-        osc1.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.92);
-        osc1.connect(gain);
-        osc2.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + durSec);
-        osc2.stop(now + durSec);
-      };
-
-      const stepBgm = () => {
-        if (!bgmPlaying) return;
-        const [noteName, beats] = ANTHEM_NOTES[bgmNoteIdx];
-        const beatMs = 560;
-        const durMs = beats * beatMs;
-        playTone(NOTE_FREQ[noteName] || 0, durMs / 1000);
-        bgmNoteIdx++;
-        if (bgmNoteIdx >= ANTHEM_NOTES.length) {
-          bgmNoteIdx = 0;
-          currentVerse = (currentVerse + 1) % 4;
-          renderAnthemVerse();
-        }
-        bgmTimer = setTimeout(stepBgm, durMs);
-      };
-
+      const anthemMedia = document.getElementById('anthem-media');
       const bgmBtn = document.getElementById('btn-toggle-bgm');
-      bgmBtn.addEventListener('click', () => {
-        if (!bgmPlaying) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) { showToast('이 브라우저에서는 오디오 재생을 지원하지 않습니다.'); return; }
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          bgmPlaying = true;
-          bgmNoteIdx = 0;
+      let bgmPlaying = false;
+
+      const updateBgmBtnUI = () => {
+        if (bgmPlaying) {
           bgmBtn.textContent = '🔊 브금 끄기';
           bgmBtn.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 border border-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition';
-          stepBgm();
         } else {
-          bgmPlaying = false;
-          clearTimeout(bgmTimer);
           bgmBtn.textContent = '🔇 브금 켜기';
           bgmBtn.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition';
+        }
+      };
+
+      bgmBtn.addEventListener('click', async () => {
+        if (!anthemMedia) return;
+        if (!bgmPlaying) {
+          try {
+            await anthemMedia.play();
+            bgmPlaying = true;
+            updateBgmBtnUI();
+          } catch (err) {
+            bgmPlaying = false;
+            updateBgmBtnUI();
+            showToast('브금을 재생할 수 없습니다. 인터넷 연결을 확인해 주세요.');
+          }
+        } else {
+          anthemMedia.pause();
+          bgmPlaying = false;
+          updateBgmBtnUI();
         }
       });
 
