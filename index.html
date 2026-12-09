@@ -192,20 +192,31 @@
 
     <!-- ==================== TAB 1: 총정리 & 빈칸 암기 ==================== -->
     <section id="view-summary" class="space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <label for="summary-unit-filter" class="text-sm font-bold text-slate-700">단원 선택:</label>
-          <select id="summary-unit-filter" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="all">전체 단원 보기 (1~10단원 + 독도)</option>
-          </select>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="summary-unit-filter" class="text-sm font-bold text-slate-700">단원 선택:</label>
+            <select id="summary-unit-filter" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">전체 단원 보기 (1~10단원 + 독도)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-hide-all-blanks" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+              🙈 빈칸 전체 가리기
+            </button>
+            <button id="btn-show-all-blanks" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+              👀 빈칸 정답 전체 보기
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-hide-all-blanks" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
-            🙈 빈칸 전체 가리기
-          </button>
-          <button id="btn-show-all-blanks" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
-            👀 빈칸 정답 전체 보기
-          </button>
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <div class="relative flex-1 min-w-[200px]">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+            <input id="summary-search-input" type="text" placeholder="키워드 검색 (단원·내용·빈칸 단어 통합 검색)"
+              class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btn-clear-summary-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold">✕</button>
+          </div>
+          <span id="summary-search-count" class="hidden px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold"></span>
         </div>
       </div>
 
@@ -1505,6 +1516,7 @@
       activeTab: 'summary',
       chronoEra: 'all',
       summaryUnit: 'all',
+      summaryQuery: '',
       quizUnit: 'all',
       quizDiff: 'all',
       quizType: 'all',
@@ -1657,10 +1669,100 @@
       );
     }
 
+    function stripSummaryMarkup(str) {
+      return String(str || '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\{\{|\}\}/g, '')
+        .replace(/&amp;/g, '&')
+        .toLowerCase();
+    }
+
+    function highlightKeywordInNode(rootEl, keyword) {
+      if (!keyword) return;
+      const lowerKw = keyword.toLowerCase();
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && node.parentElement.tagName !== 'SCRIPT' && node.nodeValue.toLowerCase().includes(lowerKw)) {
+          textNodes.push(node);
+        }
+      }
+      textNodes.forEach(tNode => {
+        const text = tNode.nodeValue;
+        const lowerText = text.toLowerCase();
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        let idx = lowerText.indexOf(lowerKw, lastIdx);
+        while (idx !== -1) {
+          if (idx > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
+          const mark = document.createElement('mark');
+          mark.className = 'bg-yellow-200 text-slate-900 rounded px-0.5 font-bold';
+          mark.textContent = text.slice(idx, idx + keyword.length);
+          frag.appendChild(mark);
+          lastIdx = idx + keyword.length;
+          idx = lowerText.indexOf(lowerKw, lastIdx);
+        }
+        if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        tNode.parentNode.replaceChild(frag, tNode);
+      });
+    }
+
     function renderSummary() {
       const container = document.getElementById('summary-cards-container');
-      const list = state.summaryUnit === 'all' ? UNITS_DATA : UNITS_DATA.filter(u => u.id === state.summaryUnit);
-      container.innerHTML = list.map(u => `
+      const countBadge = document.getElementById('summary-search-count');
+      const clearBtn = document.getElementById('btn-clear-summary-search');
+      const q = (state.summaryQuery || '').trim();
+      const lowerQ = q.toLowerCase();
+
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+      const baseList = state.summaryUnit === 'all' ? UNITS_DATA : UNITS_DATA.filter(u => u.id === state.summaryUnit);
+      let totalMatchedItems = 0;
+
+      const filtered = baseList.map(u => {
+        if (!q) return { ...u, matchedItems: u.items };
+        const titleMatch = stripSummaryMarkup(u.title).includes(lowerQ) || stripSummaryMarkup(u.badge).includes(lowerQ);
+        const impMatch = stripSummaryMarkup(u.important).includes(lowerQ);
+        const itemMatches = u.items.filter(item => stripSummaryMarkup(item).includes(lowerQ));
+        if (itemMatches.length > 0) {
+          totalMatchedItems += itemMatches.length;
+          return { ...u, matchedItems: itemMatches };
+        }
+        if (titleMatch || impMatch) {
+          totalMatchedItems += u.items.length;
+          return { ...u, matchedItems: u.items };
+        }
+        return null;
+      }).filter(Boolean);
+
+      if (countBadge) {
+        if (q) {
+          countBadge.textContent = `검색 결과: ${filtered.length}개 단원 · ${totalMatchedItems}개 항목`;
+          countBadge.classList.remove('hidden');
+        } else {
+          countBadge.classList.add('hidden');
+        }
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3 shadow-sm">
+            <p class="text-sm font-bold text-slate-700">'${q}'에 대한 검색 결과가 없습니다.</p>
+            <p class="text-xs text-slate-500">다른 키워드를 입력하거나 단원 선택을 '전체 단원 보기'로 바꿔보세요.</p>
+            <button id="btn-empty-clear-search" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">검색어 지우기</button>
+          </div>
+        `;
+        document.getElementById('btn-empty-clear-search').addEventListener('click', () => {
+          state.summaryQuery = '';
+          const inp = document.getElementById('summary-search-input');
+          if (inp) inp.value = '';
+          renderSummary();
+        });
+        return;
+      }
+
+      container.innerHTML = filtered.map(u => `
         <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${u.title}</h2>
@@ -1670,10 +1772,14 @@
             <span class="font-extrabold">⭐ 시험 핵심 포인트:</span> ${u.important}
           </div>
           <ul class="space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 list-disc pl-5">
-            ${u.items.map(item => `<li>${parseBlanks(item)}</li>`).join('')}
+            ${u.matchedItems.map(item => `<li>${parseBlanks(item)}</li>`).join('')}
           </ul>
         </article>
       `).join('');
+
+      if (q) {
+        highlightKeywordInNode(container, q);
+      }
 
       container.querySelectorAll('.blank-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2696,6 +2802,17 @@
 
       document.getElementById('summary-unit-filter').addEventListener('change', e => {
         state.summaryUnit = e.target.value; renderSummary();
+      });
+      const summarySearchInput = document.getElementById('summary-search-input');
+      summarySearchInput.addEventListener('input', e => {
+        state.summaryQuery = e.target.value;
+        renderSummary();
+      });
+      document.getElementById('btn-clear-summary-search').addEventListener('click', () => {
+        state.summaryQuery = '';
+        summarySearchInput.value = '';
+        summarySearchInput.focus();
+        renderSummary();
       });
       document.getElementById('btn-hide-all-blanks').addEventListener('click', () => {
         document.querySelectorAll('#summary-cards-container .blank-btn').forEach(b => {
