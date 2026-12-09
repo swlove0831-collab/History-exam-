@@ -95,6 +95,18 @@
         <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold">
           오답 <span id="stat-wrong">0</span>
         </span>
+        <div id="admin-visitor-wrap" class="relative hidden">
+          <button id="btn-toggle-visitors" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold text-xs sm:text-sm hover:bg-slate-800 transition">
+            👥 접속자 (<span id="visitor-count">0</span>)
+          </button>
+          <div id="visitor-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-xl border border-slate-200 shadow-xl p-3 z-50 text-left">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+              <span class="text-xs font-extrabold text-slate-900">👥 접속자 기록</span>
+              <button id="btn-clear-visitors" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline">비우기</button>
+            </div>
+            <ul id="visitor-list" class="max-h-52 overflow-y-auto space-y-1 text-xs text-slate-700"></ul>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -513,7 +525,7 @@
       {
         id: 'q1', unit: 'u1', diff: '하', type: 'mcq', isPastExam: true, styleTag: '사료 해석',
         question: '[프린트 기출] 다음 자료의 총선거로 구성된 국회에 대한 설명으로 옳은 것은?',
-        passage: '자료는 우리나라 최초의 총선거를 실시하기 위하여 제정된 선거법의 일부로, 유엔 한국 임시 위원단의 감시 아래 실시한 총선거 결과 임기 2년의 국회의원이 선출되었다.',
+        passage: '자료는 우리나라 최초의 총선거를 실시하기 위하여 제정된 선거법의 일부로, 유엔 한국 임시 위원단의 감시 아래 실시한 총선거 결과 임기 2년의 국회의원이 선출되었다.\n\n[자료: 국회의원 선거법]\n제1조 국민으로서 만 21세에 달한 자는 성별, 재산, 교육, 종교의 구별이 없이 국회의원의 선거권이 있음.\n제47조 국회의원의 임기는 제1회 개회 시부터 2년으로 함.',
         options: ['수신사를 파견하였다.', '헌의 6조를 채택하였다.', '제헌 헌법을 제정하였다.', '홍범 14조를 반포하였다.', '구미 위원부를 설치하였다.'],
         answer: 2,
         optionExplanations: [
@@ -543,7 +555,7 @@
       {
         id: 'q3', unit: 'u1', diff: '하', type: 'mcq', isPastExam: true, styleTag: '사료 해석',
         question: '[프린트 기출] 다음 조사 보고서를 작성한 위원회에 대한 설명으로 옳은 것은?',
-        passage: '조사 보고서 (1949년 1월) / 피의자는 반민족 행위의 죄가 현저하므로 반민족 행위 처벌법에 의거하여 조사서를 작성 보고함.',
+        passage: '[조사 보고서] (1949년 1월)\n• 피의자: OOO\n• 피의자는 반민족 행위의 죄가 현저하므로 반민족 행위 처벌법에 의거하여 조사서를 작성 보고함.\n• 범죄 개요: 일본의 전쟁 승리를 위한 항공 전력 확대를 목적으로 조선비행기공업 주식회사를 설립함. 일본의 국가 정책을 추진할 목적으로 설립된 각 단체의 핵심 간부로서 지도적 행동을 함.',
         options: ['삼청 교육대를 운영하였다.', '제헌 국회에 의해 구성되었다.', '정우회 선언을 계기로 결성되었다.', '민립 대학 설립 운동을 추진하였다.', '조선 인민 공화국 수립을 선포하였다.'],
         answer: 1,
         optionExplanations: [
@@ -1088,7 +1100,7 @@
       {
         id: 'q43', unit: 'u9', diff: '중', type: 'mcq', isPastExam: true, styleTag: '사료 해석',
         question: '[프린트 기출] (가) 정부 시기에 볼 수 있는 모습으로 가장 적절한 것은?',
-        passage: '이 공익 광고는 외환 위기 속에서 출범한 (가) 시기에 제작되었다. 이후 (가)은/는 국제 통화 기금(IMF)의 지원금을 조기에 상환하며 외환 위기를 극복해 나갔다.',
+        passage: '[공익 광고 속 한국사: IMF 졸업식 - 우리는 할 수 있는 국민입니다]\n이 공익 광고는 외환 위기 속에서 출범한 (가) 시기에 제작되었다. 경제 위기를 극복하는 미래의 모습을 졸업식으로 표현하여 새로운 출발에 대한 기대감을 고취하고자 하였다. 이후 (가)은/는 국제 통화 기금(IMF)의 지원금을 조기에 상환하며 외환 위기를 극복해 나갔다.',
         options: ['금 모으기 운동에 참여하는 시민', '화북으로 이동하는 조선 의용대 대원', '사사오입 개헌에 반대하는 국회 의원', '농지 개혁법에 따라 농지를 분배받는 농민', '백동화를 일본 제일은행권으로 교환하는 상인'],
         answer: 0,
         optionExplanations: [
@@ -1139,7 +1151,7 @@
       {
         id: 'q47', unit: 'u10', diff: '중', type: 'mcq', isPastExam: true, styleTag: '사료 해석',
         question: '[프린트 기출] 다음 연설이 행해진 정부의 경제·사회 정책으로 가장 적절한 것은?',
-        passage: '정경 유착을 막기 위해 금융 실명제를 단행했습니다. 국민 소득 1만 달러 시대를 열었고, 본격적인 지방 자치제의 시대를 열었습니다.',
+        passage: '저는 대통령에 취임하자마자 저의 재산을 공개했고 앞으로 정치 자금을 한 푼도 받지 않겠다고 선언했던 것입니다. 아울러 정경 유착을 제도적으로 막을 수 있도록 금융 실명제를 단행했습니다. …(중략)… 금융 실명제와 부동산 실명제를 통해 마련된 경제 정의의 기반 위에서 1인당 국민 소득 1만 달러, 수출 1천억 달러 시대를 열었습니다. …(중략)… 모든 국민이 갈망해 온 지방 자치제의 완전한 실시로 참여와 자율이 존중되는 본격적인 지방 시대를 열었습니다.',
         options: ['지계아문에서 지계를 발급하였다.', '경부 고속 국도(도로)를 개통하였다.', '조청 상민 수륙 무역 장정을 체결하였다.', '경제 협력 개발 기구(OECD)에 가입하였다.', '유상 매입, 유상 분배의 농지 개혁법을 제정하였다.'],
         answer: 3,
         optionExplanations: [
@@ -2149,20 +2161,81 @@
 
     // ==================== 10. 초기화 ====================
     document.addEventListener('DOMContentLoaded', () => {
+      const VISITOR_KEY = 'kr_history_visitors_v1';
+      const getVisitors = () => {
+        try { return JSON.parse(localStorage.getItem(VISITOR_KEY) || '[]'); } catch (e) { return []; }
+      };
+      const addVisitor = (name) => {
+        try {
+          const list = getVisitors();
+          const now = new Date();
+          const timeStr = `${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          list.unshift({ name, time: timeStr });
+          localStorage.setItem(VISITOR_KEY, JSON.stringify(list.slice(0, 100)));
+        } catch (e) {}
+      };
+      const renderVisitors = () => {
+        const list = getVisitors();
+        document.getElementById('visitor-count').textContent = list.length;
+        const ul = document.getElementById('visitor-list');
+        if (list.length === 0) {
+          ul.innerHTML = '<li class="text-slate-400 text-center py-3">아직 접속 기록이 없습니다.</li>';
+        } else {
+          ul.innerHTML = list.map((v, i) => `<li class="flex justify-between items-center py-1 border-b border-slate-50 last:border-0"><span class="font-bold text-slate-800">${i+1}. ${v.name}</span><span class="text-[11px] text-slate-400">${v.time}</span></li>`).join('');
+        }
+      };
+
       const nameModal = document.getElementById('name-modal');
       const nameInput = document.getElementById('user-name-input');
+      const pwBox = document.getElementById('admin-pw-box');
+      const pwInput = document.getElementById('admin-pw-input');
       const startBtn = document.getElementById('btn-start-with-name');
+      let waitingPw = false;
+
       const submitName = () => {
         const val = nameInput.value.trim();
         if (!val) {
           showToast('이름을 입력해 주세요!');
           return;
         }
+        if (val === '전시우') {
+          if (!waitingPw) {
+            waitingPw = true;
+            pwBox.classList.remove('hidden');
+            pwInput.focus();
+            return;
+          }
+          if (pwInput.value.trim() !== '0529') {
+            showToast('비밀번호가 틀렸습니다!');
+            pwInput.value = '';
+            pwInput.focus();
+            return;
+          }
+          state.userName = val;
+          addVisitor(val);
+          document.getElementById('admin-visitor-wrap').classList.remove('hidden');
+          renderVisitors();
+          nameModal.classList.add('hidden');
+          return;
+        }
         state.userName = val;
+        addVisitor(val);
         nameModal.classList.add('hidden');
       };
+
       startBtn.addEventListener('click', submitName);
       nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+      pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+
+      document.getElementById('btn-toggle-visitors').addEventListener('click', () => {
+        renderVisitors();
+        document.getElementById('visitor-dropdown').classList.toggle('hidden');
+      });
+      document.getElementById('btn-clear-visitors').addEventListener('click', () => {
+        try { localStorage.removeItem(VISITOR_KEY); } catch (e) {}
+        renderVisitors();
+        showToast('접속자 기록을 비웠습니다.');
+      });
 
       const toggleScareBtn = document.getElementById('btn-toggle-scare');
       const updateScareBtnUI = () => {
@@ -2276,6 +2349,11 @@
       </div>
       <input id="user-name-input" type="text" placeholder="이름을 입력하세요" maxlength="20"
         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <div id="admin-pw-box" class="hidden space-y-2">
+        <p class="text-xs font-bold text-indigo-700">관리자 확인 비밀번호를 입력하세요.</p>
+        <input id="admin-pw-input" type="password" placeholder="비밀번호 4자리" maxlength="10"
+          class="w-full px-4 py-2.5 rounded-xl border border-indigo-300 text-sm text-center font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
       <button id="btn-start-with-name" type="button"
         class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold text-sm hover:bg-indigo-700 transition">
         학습 시작하기
